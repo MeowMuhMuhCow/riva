@@ -22,7 +22,7 @@ No external Ogg/Vorbis DLLs are required (`stb_vorbis` is compiled directly into
 - All 576 compilation units compiled natively for 32-bit Windows.
 - Bidirectional savegame compatibility (`GAMES\*.GAM`) with the 1996/1997 DOS original.
 - Full BRender 3D software renderer (city of Riva and all dungeons), 2D menus, character generator (with German umlauts), tactical combat, Smacker (`*.SMK`) and FLC videos including the 640×480 SVGA credits (`OUTRO01S..03S`), ACE/BOB animations, and lip-synced portrait animations.
-- Full audio support: GOG CD audio tracks (`MUSIC\Track02..13.ogg` via integrated `stb_vorbis`), OPL2 FM synthesis for XMIDI music, RAW/VOC sound effects, and `SPEX` speech audio read directly from `GAME.GOG`.
+- Full audio support: GOG CD audio tracks (`MUSIC\Track02..13.ogg` via integrated `stb_vorbis`, or straight from your own `.cue`/`.bin` image in the game folder), OPL2 FM synthesis for XMIDI music, RAW/VOC sound effects, and `SPEX` speech audio read directly from `GAME.GOG`.
 - Verified end-to-end from the intro across all main quest chapters through the Yellow Tower finale, the Giant Hive Queen battle, the victory screen, the 640×480 SVGA outro, and the final score screen.
 
 ## Build & Licenses

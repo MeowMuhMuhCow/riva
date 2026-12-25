@@ -37,6 +37,12 @@
 #include <time.h>
 
 #include "dsa_platform.h"
+#include "dsa_cd_abbild.h"
+
+/* K132: Laengen der Titel 2..13 der Original-CD in CD-Frames (75 je Sekunde), Pruefwert fuer CD-Abbilder */
+static const int g_cd_laenge[12] = { 10529, 6379, 11343, 9687, 12882, 9941, 12128, 10074, 12374, 10866, 9022, 12667 };
+static const cdabbild::Vorlage g_cd_vorlage = { "DSA3RIVA", "RAW1.ALF", 13, g_cd_laenge };
+static cdabbild::Strom g_cd_strom;
 #include "../src/inc/io.h"
 
 #ifndef _WIN32
@@ -811,6 +817,7 @@ static int               g_ogg_channels  = 2;
 
 static void riva_ogg_stop(void) {
     g_ogg_playing = 0;
+    cdabbild::schliesse(&g_cd_strom);
     if (g_ogg_open && g_ogg_stb) {
         stb_vorbis_close(g_ogg_stb);
         g_ogg_stb = NULL;
@@ -847,6 +854,11 @@ static void riva_ogg_start_track(short logic_track) {
         g_ogg_playing  = 1;
         g_ogg_channels = 2;
         riva_trace("[cd-music] playing logic=%d -> %s\n", (int)logic_track, full_path);
+    } else if (cdabbild::oeffne(&g_cd_strom, 1, cd_track)) {
+        g_ogg_open     = 1;
+        g_ogg_playing  = 1;
+        g_ogg_channels = 2;
+        riva_trace("[cd-music] playing logic=%d -> CUE Spur %d\n", (int)logic_track, cd_track);
     }
 }
 
@@ -1058,10 +1070,10 @@ static void riva_mix_one_buffer(int16_t *out_stereo, int frames) {
     memset(acc, 0, (size_t)frames * 2 * sizeof(int32_t));
 
     /* 1. Ogg Vorbis CD-Musik einmischen (stb_vorbis) */
-    if (g_ogg_playing && g_ogg_open && g_ogg_enabled && g_ogg_stb) {
+    if (g_ogg_playing && g_ogg_open && g_ogg_enabled && (g_ogg_stb || g_cd_strom.fp)) {
         int16_t ogg_tmp[RIVA_AUDIO_BUF_FRAMES * 2];
-        int frames_got = 0;
-        while (frames_got < frames) {
+        int frames_got = g_cd_strom.fp ? cdabbild::lies(&g_cd_strom, ogg_tmp, frames) : 0;
+        while (g_ogg_stb && frames_got < frames) {
             int n = stb_vorbis_get_samples_short_interleaved(
                 g_ogg_stb, 2,
                 ogg_tmp + frames_got * 2,
@@ -2046,7 +2058,6 @@ static void riva_trace(const char *fmt, ...) {
 
 #define GOG_ISO_FD_BASE   0x4000
 #define GOG_ISO_MAX_FDS   32
-#define GOG_ISO_MAX_FILES 256
 
 struct GogIsoFileEntry {
     char     rel_path[80]; /* z.B. "DATA\\SPEX.ALF" */
@@ -2066,7 +2077,8 @@ static FILE              *g_iso_fp         = NULL;
 static int                g_iso_init_done  = 0;
 static uint32_t           g_iso_sec_size   = 2352;
 static uint32_t           g_iso_sec_hdr    = 24;
-static GogIsoFileEntry    g_iso_files[GOG_ISO_MAX_FILES];
+static GogIsoFileEntry   *g_iso_files      = NULL; /* K132: waechst mit */
+static int                g_iso_file_max   = 0;
 static int                g_iso_file_count = 0;
 static GogIsoOpenFd       g_iso_fds[GOG_ISO_MAX_FDS];
 
@@ -2118,7 +2130,13 @@ static void gog_iso_parse_dir(uint32_t dir_lba, uint32_t dir_size, const char *p
                         }
                         gog_iso_parse_dir(ext_lba, data_len, sub_prefix, depth + 1);
                     }
-                } else if (g_iso_file_count < GOG_ISO_MAX_FILES) {
+                } else {
+                    if (g_iso_file_count == g_iso_file_max) {
+                        void *p = realloc(g_iso_files, (size_t)(g_iso_file_max + 256) * sizeof(*g_iso_files));
+                        if (!p) return;
+                        g_iso_files = (GogIsoFileEntry *)p;
+                        g_iso_file_max += 256;
+                    }
                     GogIsoFileEntry *fe = &g_iso_files[g_iso_file_count++];
                     if (prefix && prefix[0]) {
                         snprintf(fe->rel_path, sizeof(fe->rel_path), "%s\\%s", prefix, name);
@@ -2157,6 +2175,10 @@ static void gog_iso_init(void) {
     if (!g_iso_fp) {
         dsa_platform_resolve_existing_ci("Original\\game.gog", iso_path, sizeof(iso_path));
         g_iso_fp = fopen(iso_path, "rb");
+    }
+    if (!g_iso_fp && cdabbild::daten(1)) {
+        snprintf(iso_path, sizeof(iso_path), "%s", cdabbild::daten(1));
+        g_iso_fp = cdimage::open_read(iso_path);
     }
     if (!g_iso_fp) return;
 
@@ -4582,6 +4604,7 @@ int main(int argc, char **argv) {
 #endif
     const char *gamedir = NULL;
     const char *record_arg = getenv("RIVA_RECORD");
+    const char *cue_arg = NULL;
     const char *replay_arg = getenv("RIVA_REPLAY");
     char record_full[MAX_PATH] = "";
     char replay_full[MAX_PATH] = "";
@@ -4605,6 +4628,8 @@ int main(int argc, char **argv) {
             const char *sd = argv[i] + 10;
             dsa_platform_set_save_dir(sd);
             { char env_buf[600]; snprintf(env_buf, sizeof(env_buf), "DSA_SAVE_DIR=%s", sd); _putenv(env_buf); }
+        } else if (strncmp(argv[i], "--cue=", 6) == 0) {
+            cue_arg = argv[i] + 6;
         } else if (strcmp(argv[i], "--record") == 0 && i + 1 < argc) {
             record_arg = argv[++i];
         } else if (strncmp(argv[i], "--record=", 9) == 0) {
@@ -4709,6 +4734,7 @@ int main(int argc, char **argv) {
 
     /* Spielverzeichnis aufloesen und DGROUP zur Laufzeit aus der RIVA.EXE des Nutzers laden */
     dsa_platform_set_game_dir(gamedir);
+    cdabbild::init(cue_arg, dsa_platform_get_game_dir(), &g_cd_vorlage, 1);
     riva_load_dgroup_from_user_exe(dsa_platform_get_game_dir(), g_exe_dir_path);
 
     /* Initialisiere Plattformschicht (SDL2-Fenster, 8-Bit-Framebuffer, Spielverzeichnis) */

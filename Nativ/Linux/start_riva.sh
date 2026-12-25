@@ -66,6 +66,7 @@ if [[ -z "$SPIELPFAD" ]]; then
     for cand in \
         "$PWD" \
         "$SCRIPT_DIR" \
+        "$SCRIPT_DIR/.." \
         "$SCRIPT_DIR/Original" \
         "$SCRIPT_DIR/../Original" \
         "$SCRIPT_DIR/../../Original" \

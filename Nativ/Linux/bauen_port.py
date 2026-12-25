@@ -122,6 +122,20 @@ def rpath_link_ordner(cxx: str) -> list[str]:
     return ordner
 
 
+# K132 (Hinweis von Obi-Wahn): Diese Namen gehoeren nur dem Spiel. Blieben sie sichtbar, naehmen auch nachgeladene
+# Bibliotheken (Mesa, LLVM) die Speicherverwaltung des Spiels und stuerzten ab.
+NUR_LOKAL = "{ local: _Znw*; _Zna*; _Zdl*; _Zda*; _ZT*; _Unwind_*; __gxx_personality_sj0; __cyg_profile_func_*; };\n"
+
+
+def pruefe_lokale_symbole(exe: Path) -> None:
+    """Bricht ab, wenn das Programm new/delete oder C++-Typtabellen nach aussen anbietet."""
+    aus = subprocess.run(["nm", "-D", "--defined-only", str(exe)], capture_output=True, text=True, check=True).stdout
+    offen = [z.split()[-1] for z in aus.splitlines() if re.search(r" (_Zn[wa]|_Zd[la]|_ZT)", z)]
+    if offen:
+        raise SystemExit(f"FEHLER: {exe.name} exportiert {', '.join(offen)}")
+    print(f"      Symbole: {exe.name} exportiert weder new/delete noch Typtabellen", flush=True)
+
+
 def pruefe_elf_pfade(elf_path: Path) -> None:
     """K116: Bricht ab, wenn Lader (PT_INTERP) oder RPATH/RUNPATH auf Bau-Pfade zeigen (/tmp, /home, /mnt)
     oder der Lader nicht /lib/ld-linux.so.2 ist. Das Paket 1.0 hatte den Lader einer ausgepackten Toolchain unter /tmp."""
@@ -476,17 +490,20 @@ def main() -> int:
                 "-Wl,--strip-debug", "-Wl,--allow-multiple-definition",
                 "-Wl,--dynamic-linker=/lib/ld-linux.so.2",
                 "-Wl,--disable-new-dtags", "-Wl,-rpath,$ORIGIN/../lib:$ORIGIN/lib",
+                "-Wl,--version-script=nur_lokal.map",
             ]
             # Nur fuer den Linker (landet nicht im Programm): Ordner, in denen ld die Abhaengigkeiten von
             # libSDL2 findet. Bei einer System-Toolchain unnoetig, bei einer ausgepackten noetig.
             for lib_dir in rpath_link_ordner(cxx):
                 link_flags.append("-Wl,-rpath-link," + lib_dir)
+            (WIN_BUILD_DIR / "nur_lokal.map").write_text(NUR_LOKAL, encoding="utf-8")
             (WIN_BUILD_DIR / "link_linux.rsp").write_text("\n".join(link_flags) + "\n", encoding="utf-8")
             run_cmd(f"{cxx} @link_linux.rsp -o {exe_name} @{rsp_file} -lSDL2 -lpthread -ldl -lm")
             built_exe = WIN_BUILD_DIR / exe_name
             mark_elf_padding_nop(built_exe)
             os.chmod(built_exe, 0o755)
             pruefe_elf_pfade(built_exe)
+            pruefe_lokale_symbole(built_exe)
         else:
             run_cmd(f"g++.exe -m32 -mabi=sysv -mwindows -Wl,--strip-debug -Wl,--allow-multiple-definition -o {exe_name} @{rsp_file} -lgdi32 -luser32 -lwinmm")
             built_exe = WIN_BUILD_DIR / exe_name

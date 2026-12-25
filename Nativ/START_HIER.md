@@ -1,6 +1,6 @@
 # Schatten über Riva — nativ unter Windows starten
 
-Stand: 19.11.2026 (Version 1.0).
+Stand: 25.12.2026 (Version 1.0).
 
 ## Spiel starten
 
@@ -35,7 +35,7 @@ Zusätzlich lässt sich die erzeugte `PROBEN.CSV` (sowie archivierte Läufe aus 
   - Alle 2D-Bildschirme, Charaktergenerator (inkl. deutscher Umlaute `äöüÄÖÜß`), Inventar, Händler, Tempel, Taverne, Heiler, Tagebuch, Automap und bidirektional mit dem DOS-Original kompatible Spielstände (`GAMES\*.GAM`).
   - Vollständiger 3D-Software-Renderer (BRender) für alle Stadtviertel Rivas sowie alle Dungeons (Kanalisation, Zwergenmine, Hügelgrab, Magierturm, Borontempel-Keller, Piratenhöhle, Wasserdungeon, Wasserturm/Gefängnis, Königinnenbau und Gelber Turm).
   - Alle Videos und Animationen: Smacker-Videos (`*.SMK` inkl. 320×200-Intro und 640×480-SVGA-Abspann `OUTRO01S..03S`), FLC/CEL-Sequenzen, ACE/BOB-Animationen und lippensynchrone Sprachporträts.
-  - Komplette Audio-Engine ohne externe Vorbis-DLLs (`stb_vorbis` direkt integriert): CD-Audio-Musik (`MUSIC\Track02..13.ogg` wie in der GOG-Fassung), XMIDI-Hintergrundmusik über zyklusgenauen OPL2-Synthesizer (3812-Emulation), RAW/VOC-Soundeffekte und gesampelte Sprachausgabe (`SPEX` direkt aus `GAME.GOG`).
+  - Komplette Audio-Engine ohne externe Vorbis-DLLs (`stb_vorbis` direkt integriert): CD-Audio-Musik (`MUSIC\Track02..13.ogg` wie in der GOG-Fassung oder direkt aus dem eigenen CD-Image, `.cue` und `.bin` im Spielordner, neu am 25.12.2026, Danke an Obi-Wahn), XMIDI-Hintergrundmusik über zyklusgenauen OPL2-Synthesizer (3812-Emulation), RAW/VOC-Soundeffekte und gesampelte Sprachausgabe (`SPEX` direkt aus `GAME.GOG`).
   - Vollständig durchgespielt und verifiziert vom Intro über alle Kapitel bis zum Endkampf im Gelben Turm, der Riesenhive-Königin, der Siegmeldung, dem 640×480-SVGA-Abspann und der abschließenden Spielpunkte-Abrechnung.
 
 Neu bauen: siehe `BAUEN.md`. Lizenzen: `LIZENZEN.md`.

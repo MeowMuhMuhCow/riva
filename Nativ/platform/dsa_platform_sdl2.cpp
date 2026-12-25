@@ -4,6 +4,7 @@
  */
 
 #include "dsa_platform.h"
+#include "dsa_renderer.h"
 #include <SDL2/SDL.h>
 #include <ctype.h>
 #include <stdio.h>
@@ -1145,8 +1146,12 @@ int dsa_platform_init(const char *window_title, int width, int height, const cha
 
     if (g_initialized) return 0;
 
-    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_TIMER | SDL_INIT_EVENTS) != 0) {
+    if (dsa_sdl_start(SDL_INIT_VIDEO | SDL_INIT_TIMER | SDL_INIT_EVENTS) != 0) {
+#ifdef _WIN32
         return -1;
+#else
+        exit(1);
+#endif
     }
 
     dsa_display_init_from_env();
@@ -1173,7 +1178,11 @@ int dsa_platform_init(const char *window_title, int width, int height, const cha
             win_flags
         );
     }
-    g_renderer = SDL_CreateRenderer(g_window, -1, SDL_RENDERER_ACCELERATED);
+    g_renderer = dsa_renderer_anlegen(g_window);
+    if (!g_renderer) {
+        SDL_Quit();
+        exit(1);
+    }
     SDL_RenderSetLogicalSize(g_renderer, g_width, g_height);
     g_canvas_tex_w = win_w;
     g_canvas_tex_h = win_h;
@@ -2264,12 +2273,38 @@ void dsa_platform_get_mouse(int *x, int *y, int *buttons) {
     }
 }
 
+/* K132: Echten Zeiger auf eine Spielposition setzen, aber nur, wenn das Fenster aktiv ist und der Zeiger darin steht.
+ * SDL_WarpMouseInWindow erwartet Fensterkoordinaten. Das Spielbild liegt wie bei SDL_RenderSetLogicalSize mittig im
+ * Fenster, mit schwarzem Rand. Der eingebaute Windows-Ersatz versetzt den Zeiger nicht und braucht das nicht. */
+static void mouse_warp(int x, int y) {
+    int ww = 0, wh = 0, vw, vh;
+    if (!g_window || g_replay_active || g_width <= 0 || g_height <= 0) return;
+#ifdef _WIN32
+    if (!SDL_PortUsingExternalDLL()) return;
+#else
+    if (SDL_GetMouseFocus() != g_window || SDL_GetKeyboardFocus() != g_window) return;
+#endif
+    SDL_GetWindowSize(g_window, &ww, &wh);
+    if (ww <= 0 || wh <= 0) return;
+    if (ww * g_height <= wh * g_width) {
+        vw = ww;
+        vh = ww * g_height / g_width;
+    } else {
+        vh = wh;
+        vw = wh * g_width / g_height;
+    }
+    SDL_WarpMouseInWindow(g_window,
+        (ww - vw) / 2 + (x * vw + vw / 2) / g_width,
+        (wh - vh) / 2 + (y * vh + vh / 2) / g_height);
+}
+
 void dsa_platform_set_mouse_pos(int x, int y) {
+    /* K132: Riva schreibt nach jeder Bewegung die gelesene Position zurueck (f_0d32f0, int 33h/4). Kam sie gerade
+     * von der Maus, steht der echte Zeiger schon richtig. Nur eine wirklich neue Position wird gesetzt. */
+    if (x == g_mouse_x && y == g_mouse_y) return;
     g_mouse_x = x;
     g_mouse_y = y;
-    if (g_window) {
-        SDL_WarpMouseInWindow(g_window, x, y);
-    }
+    mouse_warp(x, y);
 }
 
 void dsa_platform_set_mouse_range_x(int min_x, int max_x) {
