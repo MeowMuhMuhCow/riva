@@ -12,6 +12,8 @@ Zusätzlich lassen sich aus demselben Quelltext per Schalter **zwei fehlerberein
 
 > **Wichtiger Hinweis:** Dieses Repository enthält **keine Spieldaten**, **keine `RIVA.EXE`** und **keinen Compiler**. Zum Spielen oder Nachbauen benötigst du eine eigene legale Kopie der deutschen Version von *Schatten über Riva* (z. B. von [GOG.com](https://www.gog.com/)). Siehe [`RECHTE.md`](RECHTE.md).
 
+> **Im Browser spielen:** https://meowmuhmuhcow.github.io/riva/, der Quelltext dieser Fassung liegt in [`Browser/`](Browser/LIESMICH.md).
+
 ---
 
 ## Schnellstart (für Spieler – ohne Compiler)

@@ -1,0 +1,1543 @@
+diff --git a/src/cpp/amapanno_neu_P1.CPP b/src/cpp/amapanno_neu_P1.CPP
+index e070480..5e72b7b 100755
+--- a/src/cpp/amapanno_neu_P1.CPP
++++ b/src/cpp/amapanno_neu_P1.CPP
+@@ -16,8 +16,8 @@ extern const char d_1a046c[];
+ #define amapanno_file d_1a046c
+ extern char *d_1a048c;                                   // -> "ANNO"
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new(unsigned size, void *tag);            // 0x014AB0
+-void *operator new[](unsigned size, void *tag);          // 0x014AC0
++void *operator new(size_t size, const void *tag);            // 0x014AB0
++void *operator new[](size_t size, const void *tag);          // 0x014AC0
+ 
+ extern RivaFileManager d_1c2098;
+ struct AnnoHdr {                                         // 0x12 Bytes
+diff --git a/src/cpp/arylist_neu_P1.CPP b/src/cpp/arylist_neu_P1.CPP
+index 57afe74..e9e8391 100755
+--- a/src/cpp/arylist_neu_P1.CPP
++++ b/src/cpp/arylist_neu_P1.CPP
+@@ -6,7 +6,7 @@
+ extern const char d_1a04d8[];
+ #define arylist_file d_1a04d8
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new[](unsigned size, void *tag);          // 0x014AC0
++void *operator new[](size_t size, const void *tag);          // 0x014AC0
+ void operator delete(void *p);                           // 0x014710
+ struct AryList {
+     unsigned short err;                                  // +0x00
+diff --git a/src/cpp/attic_rest_04fc60_P1.CPP b/src/cpp/attic_rest_04fc60_P1.CPP
+index 4ff5e5f..7baa573 100755
+--- a/src/cpp/attic_rest_04fc60_P1.CPP
++++ b/src/cpp/attic_rest_04fc60_P1.CPP
+@@ -20,7 +20,7 @@ typedef unsigned short ushort;
+ typedef unsigned int uint;
+ typedef unsigned long ulong;
+ typedef int int3;
+-typedef int bool;
++#define bool int
+ typedef int code();
+ #define true 1
+ #define false 0
+diff --git a/src/cpp/attic_rest_051850_P1.CPP b/src/cpp/attic_rest_051850_P1.CPP
+index b951f5c..931362d 100755
+--- a/src/cpp/attic_rest_051850_P1.CPP
++++ b/src/cpp/attic_rest_051850_P1.CPP
+@@ -20,7 +20,7 @@ typedef unsigned short ushort;
+ typedef unsigned int uint;
+ typedef unsigned long ulong;
+ typedef int int3;
+-typedef int bool;
++#define bool int
+ typedef int code();
+ #define true 1
+ #define false 0
+diff --git a/src/cpp/attic_rest_0a6200_P1.CPP b/src/cpp/attic_rest_0a6200_P1.CPP
+index e7cb859..526e784 100755
+--- a/src/cpp/attic_rest_0a6200_P1.CPP
++++ b/src/cpp/attic_rest_0a6200_P1.CPP
+@@ -22,7 +22,7 @@ typedef unsigned short ushort;
+ typedef unsigned int uint;
+ typedef unsigned long ulong;
+ typedef int int3;
+-typedef int bool;
++#define bool int
+ typedef int code();
+ #define true 1
+ #define false 0
+diff --git a/src/cpp/attic_rest_10b680_P1.CPP b/src/cpp/attic_rest_10b680_P1.CPP
+index 0d57c3d..b1ff86d 100755
+--- a/src/cpp/attic_rest_10b680_P1.CPP
++++ b/src/cpp/attic_rest_10b680_P1.CPP
+@@ -19,7 +19,7 @@ typedef unsigned short ushort;
+ typedef unsigned int uint;
+ typedef unsigned long ulong;
+ typedef int int3;
+-typedef int bool;
++#define bool int
+ typedef int code();
+ #define true 1
+ #define false 0
+diff --git a/src/cpp/attic_rest_1227b0_P1.CPP b/src/cpp/attic_rest_1227b0_P1.CPP
+index 80a2ac6..32cda3a 100755
+--- a/src/cpp/attic_rest_1227b0_P1.CPP
++++ b/src/cpp/attic_rest_1227b0_P1.CPP
+@@ -12,7 +12,7 @@ typedef unsigned short ushort;
+ typedef unsigned int uint;
+ typedef unsigned long ulong;
+ typedef int int3;
+-typedef int bool;
++#define bool int
+ typedef int code();
+ #define true 1
+ #define false 0
+diff --git a/src/cpp/boron1_P1.CPP b/src/cpp/boron1_P1.CPP
+index 783d981..3857e82 100755
+--- a/src/cpp/boron1_P1.CPP
++++ b/src/cpp/boron1_P1.CPP
+@@ -14,7 +14,7 @@
+ // Code 0x22030-0x222D0. Boron-Schritt: Frage-/Warte-Zustaende ueber Merkflags, Dialog-Objekt, Meldungen.
+ extern const char boron1_file[];   // Inhalt in der Basis (Fable 30.10.: nicht hier definieren)
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new(unsigned size, void *tag);            // 0x014AB0
++void *operator new(size_t size, const void *tag);            // 0x014AB0
+ void operator delete(void *p);                           // 0x014710
+ struct Msg { void f_0bf730(long code); };
+ extern Msg d_1c2c64;
+diff --git a/src/cpp/cdaudio_t1_P1.CPP b/src/cpp/cdaudio_t1_P1.CPP
+index 2c504bb..2be366e 100755
+--- a/src/cpp/cdaudio_t1_P1.CPP
++++ b/src/cpp/cdaudio_t1_P1.CPP
+@@ -20,7 +20,7 @@
+ 
+ // --- Aufgerufene (Parameterzahl aus clobber.tsv; Typen int = Annahme, nach Entwurf anpassen; "this" = 1. Parameter) ---
+ extern const char d_1a0730[];
+-struct Msf { unsigned char f, s, m, z; Msf() {} Msf(unsigned char mm, unsigned char ss, unsigned char ff) { z = 0; m = mm; s = ss; f = ff; } unsigned tot() { return (m * 0x3c + s) * 0x4b + f; } unsigned lba() { return (m * 0x3c + s) * 0x4b + f - 0x96; }
++struct Msf { unsigned char f, s, m, z; Msf() {} Msf(unsigned char mm, unsigned char ss, unsigned char ff) { z = 0; m = mm; s = ss; f = ff; } unsigned tot() const { return (m * 0x3c + s) * 0x4b + f; } unsigned lba() { return (m * 0x3c + s) * 0x4b + f - 0x96; }
+     Msf(unsigned v) { unsigned u = v; z = 0; m = u / 0x1194; u -= m * 0x1194; s = u / 0x4b; f = u - s * 0x4b; }
+     Msf(const Msf &o) { f = o.f; s = o.s; m = o.m; z = o.z; }
+     Msf operator-(const Msf &b) { return Msf(tot() - b.tot()); }
+diff --git a/src/cpp/cdaudio_t2_P1.CPP b/src/cpp/cdaudio_t2_P1.CPP
+index f9c1a4a..ff3f9dc 100755
+--- a/src/cpp/cdaudio_t2_P1.CPP
++++ b/src/cpp/cdaudio_t2_P1.CPP
+@@ -194,9 +194,9 @@ void f_02fd74(int p1)
+   }
+ }
+ 
++struct Volume { char b[9]; };
+ void f_02fe03(int p1, short p2)
+ {
+-  struct Volume { char b[9]; };
+   extern Volume d_1a0750;
+   int f_05ff00(int, const void *, int);
+   int f_05fee0(int);
+diff --git a/src/cpp/ch_skill_P1.CPP b/src/cpp/ch_skill_P1.CPP
+index d2c0891..baaa82e 100755
+--- a/src/cpp/ch_skill_P1.CPP
++++ b/src/cpp/ch_skill_P1.CPP
+@@ -16,8 +16,8 @@
+ #include <string.h>
+ // RIVA_CLOBBER.H nur bei (SICHERT)-Namen: Pragmas daraus direkt einfuegen
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new(unsigned size, void *tag);            // 0x014AB0
+-void *operator new[](unsigned size, void *tag);          // 0x014AC0
++void *operator new(size_t size, const void *tag);            // 0x014AB0
++void *operator new[](size_t size, const void *tag);          // 0x014AC0
+ void operator delete(void *p);                           // 0x014710
+ int sprintf(char *buf, const char *fmt, ...);
+ struct PL { int f0; int *a; int f8; int fc; int *b; short *c; char rest[0x24]; };
+diff --git a/src/cpp/charset_P1.CPP b/src/cpp/charset_P1.CPP
+index 874d339..12a7ccb 100755
+--- a/src/cpp/charset_P1.CPP
++++ b/src/cpp/charset_P1.CPP
+@@ -13,7 +13,7 @@
+ #include <string.h>
+ extern const char charset_file[];   // Inhalt in der Basis (Fable 30.10.: nicht hier definieren)
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new[](unsigned size, void *tag);          // 0x014AC0
++void *operator new[](size_t size, const void *tag);          // 0x014AC0
+ struct Src;
+ struct Ops { char p0[0x14]; int (*f14)(Src *s, int a, int b); char p18[4]; void (*f1c)(Src *s, void *buf); char p20[8];
+              void (*f28)(Src *s); char p2c[4]; unsigned (*f30)(Src *s); };
+diff --git a/src/cpp/checkovl_P1.CPP b/src/cpp/checkovl_P1.CPP
+index e133591..89cb0a3 100755
+--- a/src/cpp/checkovl_P1.CPP
++++ b/src/cpp/checkovl_P1.CPP
+@@ -15,7 +15,7 @@
+ // Code 0x046BF0-0x046D10. Stufenanstieg prüfen: für jeden Helden mit genug Abenteuerpunkten den Aufstieg auslösen, bis keiner mehr kann.
+ extern const char checkovl_file[] = "p:\\riva\\source\\cpp\\checkovl.cpp";   // 0x1A0E84
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new(unsigned size, void *tag);            // 0x014AB0
++void *operator new(size_t size, const void *tag);            // 0x014AB0
+ void operator delete(void *p);                           // 0x014710
+ struct Lock {                                            // lokales Objekt mit Konstruktor/Destruktor
+     Lock();                                              // 0x0CE7C0
+diff --git a/src/cpp/diskmen2_t2_P1.CPP b/src/cpp/diskmen2_t2_P1.CPP
+index 4333841..c1a77ea 100755
+--- a/src/cpp/diskmen2_t2_P1.CPP
++++ b/src/cpp/diskmen2_t2_P1.CPP
+@@ -13,7 +13,7 @@
+ // diskmen2.cpp (Schatten ueber Riva, Attic 1996) - Pass 1, Teil 2, Code 0x05B080-0x05B6C0
+ #include <string.h>
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new(unsigned size, void *tag);            // 0x014AB0
++void *operator new(size_t size, const void *tag);            // 0x014AB0
+ void operator delete(void *p);                           // 0x014710
+ #define A(x) ((int)&(x))
+ typedef RivaTextContextData Msg;
+diff --git a/src/cpp/diskmenu_t1_P1.CPP b/src/cpp/diskmenu_t1_P1.CPP
+index 85738b5..a278eb7 100755
+--- a/src/cpp/diskmenu_t1_P1.CPP
++++ b/src/cpp/diskmenu_t1_P1.CPP
+@@ -12,7 +12,7 @@
+ // diskmenu.cpp (Schatten ueber Riva, Attic 1996) - Pass 1 Teil 1, Code 0x05B860-0x05D0D0
+ #include <string.h>
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new(unsigned size, void *tag);            // 0x014AB0
++void *operator new(size_t size, const void *tag);            // 0x014AB0
+ void operator delete(void *p);                           // 0x014710
+ struct Menu {
+     char p0[4];
+diff --git a/src/cpp/diskmenu_t2_P1.CPP b/src/cpp/diskmenu_t2_P1.CPP
+index 3f88842..48803c6 100755
+--- a/src/cpp/diskmenu_t2_P1.CPP
++++ b/src/cpp/diskmenu_t2_P1.CPP
+@@ -13,7 +13,7 @@
+ // diskmenu.cpp (Schatten ueber Riva, Attic 1996) - Pass 1, Teil 2, Code 0x05D0D0-0x05DEC0
+ #include <string.h>
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new(unsigned size, void *tag);            // 0x014AB0
++void *operator new(size_t size, const void *tag);            // 0x014AB0
+ void operator delete(void *p);                           // 0x014710
+ #define A(x) ((int)&(x))
+ typedef RivaTextContextData Msg;
+diff --git a/src/cpp/dunghelp_P1.CPP b/src/cpp/dunghelp_P1.CPP
+index 05ca022..23e2e6d 100755
+--- a/src/cpp/dunghelp_P1.CPP
++++ b/src/cpp/dunghelp_P1.CPP
+@@ -65,7 +65,7 @@ int f_014a60(); void f_11f5f0(); void f_1566b8(int n); void f_15674c();
+ #pragma aux (nomod) f_1566b8
+ #pragma aux (nomod) f_15674c
+ void f_122190(int a, int b, int c); short f_149360(int a, short *t); short f_1457e0(short n);
+-extern "C" void *memset(void *, int, unsigned);
++extern "C" void *memset(void *, int, size_t);
+ #define GT(x,n) (((x)>(n))!=0)
+ #define EQ(x,n) (((x)==(n))!=0)
+ 
+@@ -196,7 +196,7 @@ void f_060680() {
+ RivaRasterImage *f_0606a0(int a, short v) {
+   int l0, l1, l2; l1 = 0; l0 = 0; l2 = 0;
+   d_1c2be0.f_050580(a, v, &l1, &l0);
+-  struct LocalImg : RivaRasterImage { LocalImg(short h, short w) : RivaRasterImage(h, w) {} static void *operator new(unsigned, void *p) { return p; } };
++  struct LocalImg : RivaRasterImage { LocalImg(short h, short w) : RivaRasterImage(h, w) {} static void *operator new(size_t, void *p) { return p; } };
+   void *raw = operator new(9, mark(dunghelp_file, 0x13c));
+   struct Build { static RivaRasterImage *make(void *p, short h, short w) { return new (p) LocalImg(h, w); } };
+   RivaRasterImage *im = Build::make(raw, (short)l1, (short)l0);
+diff --git a/src/cpp/exposami_P1.CPP b/src/cpp/exposami_P1.CPP
+index ce50b4f..570d28f 100755
+--- a/src/cpp/exposami_P1.CPP
++++ b/src/cpp/exposami_P1.CPP
+@@ -16,7 +16,7 @@
+ extern const char exposami_file[];   // Inhalt in der Basis (Fable 30.10.: nicht hier definieren)
+ extern const short d_1a1ac8[][4];
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new[](unsigned size, void *tag);          // 0x014AC0
++void *operator new[](size_t size, const void *tag);          // 0x014AC0
+ void operator delete(void *p);                           // 0x014710
+    extern RivaFileManager d_1c2098;
+ struct Rec {
+diff --git a/src/cpp/fi_end_P1.CPP b/src/cpp/fi_end_P1.CPP
+index 6a6d3eb..79a2894 100755
+--- a/src/cpp/fi_end_P1.CPP
++++ b/src/cpp/fi_end_P1.CPP
+@@ -13,7 +13,7 @@
+ // Code 0x071880-0x071BD0. Stellt am Kampfende die Beuteliste zusammen und zeigt sie an.
+ #define fi_end_file "p:\\riva\\source\\cpp\\fi_end.cpp"   // 0x1A1C38
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new(unsigned size, void *tag);            // 0x014AB0
++void *operator new(size_t size, const void *tag);            // 0x014AB0
+ void operator delete(void *p);                           // 0x014710
+ void *f_014540(long size, const char *file, int line);   // 0x014540
+ struct Rec { short t; short a; short b; char pad[2]; char fl; char rest[22]; };
+diff --git a/src/cpp/fi_miovl_P1.CPP b/src/cpp/fi_miovl_P1.CPP
+index fcf5de4..b480039 100755
+--- a/src/cpp/fi_miovl_P1.CPP
++++ b/src/cpp/fi_miovl_P1.CPP
+@@ -13,7 +13,7 @@
+ // fi_miovl.cpp (Schatten ueber Riva, Attic 1996) - Pass 1, Code 0x07AA40-0x07B370
+ #include <string.h>
+ void *mark(const char *file, int line);
+-void *operator new(unsigned size, void *tag);
++void *operator new(size_t size, const void *tag);
+ void operator delete(void *p);
+ #pragma pack(1)
+ struct Dir { short x, y; };
+diff --git a/src/cpp/fi_opt2_P1.CPP b/src/cpp/fi_opt2_P1.CPP
+index 2e1391f..2ce084e 100755
+--- a/src/cpp/fi_opt2_P1.CPP
++++ b/src/cpp/fi_opt2_P1.CPP
+@@ -13,7 +13,7 @@
+ // fi_opt2.cpp (Schatten ueber Riva, Attic 1996) - rekonstruiert 21.10.2026, Phase 4
+ // Code 0x083680-0x0839D0. Fuellt das Kampf-Quickinfo (zwei Zahlenfelder und Anzeigeobjekte) fuer eine Figur.
+ #include <stdio.h>
+-void *operator new(unsigned size, void *tag);            // 0x014AB0
++void *operator new(size_t size, const void *tag);            // 0x014AB0
+ struct Msg { void f_0bf730(long code); }; extern Msg d_1c2c64;
+ struct Ta { int pad; int f4; };
+ struct Tb { int pad; int f4, f8, fc, f10, f14; };
+diff --git a/src/cpp/fi_opt_P1.CPP b/src/cpp/fi_opt_P1.CPP
+index 39a68a3..cd6a728 100755
+--- a/src/cpp/fi_opt_P1.CPP
++++ b/src/cpp/fi_opt_P1.CPP
+@@ -14,8 +14,8 @@
+ // fi_opt.cpp (Schatten ueber Riva, Attic 1996) - Entwurf E1, Code 0x07ED80-0x082350
+ #include <string.h>
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new(unsigned size, void *tag);            // 0x014AB0
+-void *operator new[](unsigned size, void *tag);          // 0x014AC0
++void *operator new(size_t size, const void *tag);            // 0x014AB0
++void *operator new[](size_t size, const void *tag);          // 0x014AC0
+ void operator delete(void *p);                           // 0x014710
+ void f_014710(void *p);                                  // 0x014710 (operator delete)
+ // --- Daten ---
+diff --git a/src/cpp/fz15b640_P1.CPP b/src/cpp/fz15b640_P1.CPP
+index 69833d9..4d2ebbd 100755
+--- a/src/cpp/fz15b640_P1.CPP
++++ b/src/cpp/fz15b640_P1.CPP
+@@ -166,9 +166,9 @@ void f_15b660(int p1, int p2)
+  * - Rückgabewert: RivaByteVector * - gibt p1 zurück.
+  * - Wichtige Variablen: Keine.
+  === Ende Beschreibung === */
++struct VR;
+ RivaByteVector *f_15b670(RivaByteVector *p1, int p2)
+ {
+-    struct VR;
+     extern VR *f_15bc00(VR *, int);
+     return (RivaByteVector *)f_15bc00((VR *)p1, 1);
+ }
+@@ -196,7 +196,6 @@ void f_15b680(RivaByteVector *p1, int p2)
+  === Ende Beschreibung === */
+ RivaByteVector *f_15b690(RivaByteVector *p1, int p2)
+ {
+-    struct VR;
+     extern VR *f_15b8d0(VR *, int);
+     return (RivaByteVector *)f_15b8d0((VR *)p1, 1);
+ }
+diff --git a/src/cpp/fz_145760_t1d_P1.CPP b/src/cpp/fz_145760_t1d_P1.CPP
+index 2b3a20e..d1a5442 100755
+--- a/src/cpp/fz_145760_t1d_P1.CPP
++++ b/src/cpp/fz_145760_t1d_P1.CPP
+@@ -17,8 +17,8 @@
+ // Defaultargument von HMFileInterface::m14 muss eingebettet werden.
+ #pragma inline_depth(1)
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new(unsigned size, void *tag);            // 0x014AB0
+-void *operator new[](unsigned size, void *tag);          // 0x014AC0
++void *operator new(size_t size, const void *tag);            // 0x014AB0
++void *operator new[](size_t size, const void *tag);          // 0x014AC0
+ void operator delete(void *p);                           // 0x014710
+ int f_1664d0(const char *a, const char *b, int c);
+ int f_014540(int sz, const char *file, int line);
+diff --git a/src/cpp/fz_15689d_t1_P1.CPP b/src/cpp/fz_15689d_t1_P1.CPP
+index d9b7120..908798b 100755
+--- a/src/cpp/fz_15689d_t1_P1.CPP
++++ b/src/cpp/fz_15689d_t1_P1.CPP
+@@ -15,8 +15,8 @@
+ // fz_15689d_t1.cpp (Schatten ueber Riva, Attic 1996) - Pass 1, Code 0x15689D-0x158128
+ #include <string.h>
+ void *mark(const char *file, int line);
+-void *operator new(unsigned size, void *tag);
+-void *operator new[](unsigned size, void *tag);
++void *operator new(size_t size, const void *tag);
++void *operator new[](size_t size, const void *tag);
+ void operator delete(void *p);
+ void *f_014710(void *p);
+ #define EQI(x,v) (((x)==(v))?1:0)
+@@ -195,7 +195,7 @@ void __cdecl f_1568d1(short px, unsigned short py, short width, unsigned short h
+                     src = (unsigned char *)*row + left;
+                     if (reverse != 0) { src += w; dst += w; }
+                     {
+-                        extern int d_1a9ba0, d_1a9ba4;
++                        extern unsigned char d_1a9ba0, d_1a9ba4;
+                         if (m == 0) {
+                             memcpy(dst, src, w);
+                         } else if (m == 1) {
+diff --git a/src/cpp/fz_15689d_t3a1_P1.CPP b/src/cpp/fz_15689d_t3a1_P1.CPP
+index b8a635d..56478a1 100755
+--- a/src/cpp/fz_15689d_t3a1_P1.CPP
++++ b/src/cpp/fz_15689d_t3a1_P1.CPP
+@@ -537,7 +537,7 @@ void f_15bcf0(RivaVectorVector *p, int n)
+     int cnt = d / 28;
+     d = n * 28; // haelt die Registerzuteilung wie im Original
+     /* Port: Watcom erhielt n/Deskriptor aus erhaltenen Registern. */
+-    void *np = f_014af0(d + 4);
++    void *np = (void *)f_014af0(d + 4);
+     np = ((void *(*)(void *, int, void *))f_15ea53)(np, n, &d_1bc0f0);
+     if (p->a != 0) {
+         f_15bdd0(p, (RivaIntVector *)np, p->b, n < cnt ? n : cnt);
+diff --git a/src/cpp/fz_167f60_t2_P1.CPP b/src/cpp/fz_167f60_t2_P1.CPP
+index c9cd9c3..5629560 100755
+--- a/src/cpp/fz_167f60_t2_P1.CPP
++++ b/src/cpp/fz_167f60_t2_P1.CPP
+@@ -139,7 +139,7 @@ int f_1695ef(unsigned p1, unsigned *p2, int *p3, struct R *p4)
+ {
+     int v;
+     if ((f_17c50c() & 0xff) == 3) {
+-        if (f_1696b8((void **)p4, p3, p2) != 0) {
++        if (f_1696b8((void **)p4, p3, (int *)p2) != 0) {
+             return 0;
+         }
+         f_17befd(p4->v, p1);
+diff --git a/src/cpp/fz_177260_P1.CPP b/src/cpp/fz_177260_P1.CPP
+index d412c20..9f2e5f3 100755
+--- a/src/cpp/fz_177260_P1.CPP
++++ b/src/cpp/fz_177260_P1.CPP
+@@ -231,7 +231,7 @@ int f_177518(char *fname, int *count)
+     d_1a99d8 = 0;
+     ret = 0;
+     *(unsigned char *)&ret = (unsigned char)ret; // haelt die Registerzuteilung wie im Original
+-    *(unsigned char *)&count = (unsigned char)count;
++    *(unsigned char *)&count = (unsigned char)(uintptr_t)count;
+     *count = 0;
+     for (pos = 0x10; pos < len; (*count)++) {
+         pos += 0x38;
+diff --git a/src/cpp/game_neu_P1.CPP b/src/cpp/game_neu_P1.CPP
+index 6c66329..ee1ac97 100755
+--- a/src/cpp/game_neu_P1.CPP
++++ b/src/cpp/game_neu_P1.CPP
+@@ -6,7 +6,7 @@ extern const short d_1a28ec[6];   // 0x1A28EC
+ extern const char d_1a28f8[];
+ #define game_file d_1a28f8
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new(unsigned size, void *tag);            // 0x014AB0
++void *operator new(size_t size, const void *tag);            // 0x014AB0
+ void operator delete(void *p);                           // 0x014710
+ struct Game;
+ extern Game *d_1c0004;
+diff --git a/src/cpp/gen_P1.CPP b/src/cpp/gen_P1.CPP
+index cbeda3e..f7106c6 100755
+--- a/src/cpp/gen_P1.CPP
++++ b/src/cpp/gen_P1.CPP
+@@ -19,7 +19,7 @@ static inline char NEC(int a, int b) { return a != b; }
+ #define NEI(x,v) (((x)!=(v))?1:0)
+ #define EQI(x,v) (((x)==(v))?1:0)
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new(unsigned size, void *tag);            // 0x014AB0
++void *operator new(size_t size, const void *tag);            // 0x014AB0
+ void operator delete(void *p);                           // 0x014710
+ extern const char d_1a2988[];                            // Text "p:\riva\source\cpp\gen.cpp"
+ 
+diff --git a/src/cpp/gfx_t2a_P1.CPP b/src/cpp/gfx_t2a_P1.CPP
+index add2aba..0631625 100755
+--- a/src/cpp/gfx_t2a_P1.CPP
++++ b/src/cpp/gfx_t2a_P1.CPP
+@@ -760,7 +760,7 @@ int f_099740(int p1, unsigned p2)
+  * - Wichtige Variablen: Das Array ab p1 + 4 umfasst 25 Record1050-Einträge der Größe 0x27 Bytes mit der
+  *   Alterungspriorität an Offset 0x26.
+  === Ende Beschreibung === */
+-short f_099750(int p1, int p2)
++int f_099750(int p1, int p2)
+ {
+   short s;
+   int base;
+diff --git a/src/cpp/gfx_t3_P1.CPP b/src/cpp/gfx_t3_P1.CPP
+index f64c07e..f542a45 100755
+--- a/src/cpp/gfx_t3_P1.CPP
++++ b/src/cpp/gfx_t3_P1.CPP
+@@ -23,8 +23,8 @@ static inline void remap983(unsigned char *buf, int width, int height, int skip,
+ #include <string.h>
+ #include <conio.h>
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new(unsigned size, void *tag);            // 0x014AB0
+-void *operator new[](unsigned size, void *tag);          // 0x014AC0
++void *operator new(size_t size, const void *tag);            // 0x014AB0
++void *operator new[](size_t size, const void *tag);          // 0x014AC0
+ void operator delete(void *p);                           // 0x014710
+ int f_014540(int p1, int p2, int p3);
+ int f_014a60();
+diff --git a/src/cpp/gz_010010_P1.CPP b/src/cpp/gz_010010_P1.CPP
+index 9a9eb39..f3aa89e 100755
+--- a/src/cpp/gz_010010_P1.CPP
++++ b/src/cpp/gz_010010_P1.CPP
+@@ -13,8 +13,8 @@
+ #include <i86.h>
+ #pragma intrinsic(inp)
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new(unsigned size, void *tag);            // 0x014AB0
+-void *operator new[](unsigned size, void *tag);          // 0x014AC0
++void *operator new(size_t size, const void *tag);            // 0x014AB0
++void *operator new[](size_t size, const void *tag);          // 0x014AC0
+ void operator delete(void *p);                           // 0x014710
+ // --- Aufgerufene (Parameterzahl aus clobber.tsv; Typen int = Annahme, nach Entwurf anpassen; "this" = 1. Parameter) ---
+ int f_123330(int p1, int p2, int p3);                   // reg eax edx ebx stapel 0
+diff --git a/src/cpp/gz_01a470_t1_P1.CPP b/src/cpp/gz_01a470_t1_P1.CPP
+index c86547c..548d38c 100755
+--- a/src/cpp/gz_01a470_t1_P1.CPP
++++ b/src/cpp/gz_01a470_t1_P1.CPP
+@@ -37,12 +37,12 @@ struct Obj {
+     char p4[2];
+     int f10b;                                            // +0x10B
+ };
+-#pragma pack()
++#pragma pack(1)
+ struct S8 { unsigned short a, b, c, d; };
+ #pragma pack(1)
+ struct AnnoHdr { char magic[4]; short a; short b; short n; long ofs; long end; };
+ struct AnnoEntry { char b0[4]; unsigned long pos; char b8[4]; };
+-#pragma pack()
++#pragma pack(1)
+ struct AMapAnno {
+     unsigned long fileid;
+     AnnoHdr *hdr;
+diff --git a/src/cpp/gz_01a470_t2_P1.CPP b/src/cpp/gz_01a470_t2_P1.CPP
+index 2cbb1dd..baa3cb1 100755
+--- a/src/cpp/gz_01a470_t2_P1.CPP
++++ b/src/cpp/gz_01a470_t2_P1.CPP
+@@ -29,12 +29,12 @@ struct Obj {
+     char p4[2];
+     int f10b;                                            // +0x10B
+ };
+-#pragma pack()
++#pragma pack(1)
+ struct S8 { unsigned short a, b, c, d; };
+ #pragma pack(1)
+ struct AnnoHdr { char magic[4]; short a; short b; short n; long ofs; long end; };
+ struct AnnoEntry { char b0[4]; unsigned long pos; char b8[4]; };
+-#pragma pack()
++#pragma pack(1)
+ struct AMapAnno {
+     unsigned long fileid;
+     AnnoHdr *hdr;
+diff --git a/src/cpp/gz_01a470_t3_P1.CPP b/src/cpp/gz_01a470_t3_P1.CPP
+index f0294e6..c33e293 100755
+--- a/src/cpp/gz_01a470_t3_P1.CPP
++++ b/src/cpp/gz_01a470_t3_P1.CPP
+@@ -29,12 +29,12 @@ struct Obj {
+     char p4[2];
+     int f10b;                                            // +0x10B
+ };
+-#pragma pack()
++#pragma pack(1)
+ struct S8 { unsigned short a, b, c, d; };
+ #pragma pack(1)
+ struct AnnoHdr { char magic[4]; short a; short b; short n; long ofs; long end; };
+ struct AnnoEntry { char b0[4]; unsigned long pos; char b8[4]; };
+-#pragma pack()
++#pragma pack(1)
+ struct AMapAnno {
+     unsigned long fileid;
+     AnnoHdr *hdr;
+diff --git a/src/cpp/gz_01e240_P1.CPP b/src/cpp/gz_01e240_P1.CPP
+index 0eafe07..4ea2d18 100755
+--- a/src/cpp/gz_01e240_P1.CPP
++++ b/src/cpp/gz_01e240_P1.CPP
+@@ -318,7 +318,7 @@ int f_01e330(AL *p1)
+  *   32-Bit-Rückgaberegister eax die volle Adresse).
+  * - Wichtige Variablen: Genutzt werden p1->idx (+0x10), p1->cnt (+0x02), p1->offs (+0x1e) und p1->base (+0x22).
+  === Ende Beschreibung === */
+-short f_01e350(AL *p1)
++int f_01e350(AL *p1)
+ {
+     int r;
+     int b;
+diff --git a/src/cpp/gz_038ba0_t1_P1.CPP b/src/cpp/gz_038ba0_t1_P1.CPP
+index f76ae42..60ec7b5 100755
+--- a/src/cpp/gz_038ba0_t1_P1.CPP
++++ b/src/cpp/gz_038ba0_t1_P1.CPP
+@@ -213,7 +213,7 @@ int f_038c80(int p1)
+  *   handlungsfähigen Helden zurück, oder 0, falls weniger als zwei Helden handlungsfähig sind.
+  * - Wichtige Variablen: Der Zähler sVar4 zählt die gefundenen handlungsfähigen Gruppenmitglieder.
+  === Ende Beschreibung === */
+-short f_038cb0(int p1)
++int f_038cb0(int p1)
+ {
+   int p1_00; short sVar3; short sVar4;
+   sVar4 = 0;
+diff --git a/src/cpp/gz_0421c0_t1_P1.CPP b/src/cpp/gz_0421c0_t1_P1.CPP
+index 286bfeb..28e3dde 100755
+--- a/src/cpp/gz_0421c0_t1_P1.CPP
++++ b/src/cpp/gz_0421c0_t1_P1.CPP
+@@ -17,8 +17,8 @@ struct BF16 { unsigned short b0:1,b1:1,b2:1,b3:1,b4:1,b5:1,b6:1,b7:1,b8:1,b9:1,b
+ #include <string.h>
+ // RIVA_CLOBBER.H nur bei (SICHERT)-Namen: Pragmas daraus direkt einfuegen
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new(unsigned size, void *tag);            // 0x014AB0
+-void *operator new[](unsigned size, void *tag);          // 0x014AC0
++void *operator new(size_t size, const void *tag);            // 0x014AB0
++void *operator new[](size_t size, const void *tag);          // 0x014AC0
+ void operator delete(void *p);                           // 0x014710
+ // --- Aufgerufene (Parameterzahl aus clobber.tsv; Typen int = Annahme, nach Entwurf anpassen; "this" = 1. Parameter) ---
+ int f_044300(int p1, int p2);                           // reg eax edx stapel 0
+diff --git a/src/cpp/gz_0727e0_P1.CPP b/src/cpp/gz_0727e0_P1.CPP
+index 1c3deef..1f16955 100755
+--- a/src/cpp/gz_0727e0_P1.CPP
++++ b/src/cpp/gz_0727e0_P1.CPP
+@@ -286,6 +286,7 @@ int f_072b70(int p)
+  * - Wichtige Variablen: Nutzt das Hilfsraster *(unsigned char )(p + 0x3d3) und trägt dort Werte im Bereich
+  *   0xce..0xd4 ein.
+  === Ende Beschreibung === */
++struct HH_072cf0 { char b[0x5ef]; };
+ void f_072cf0(int p, short art, short mindest, short ausnahme)
+ {
+   struct Hilf {
+@@ -304,7 +305,7 @@ void f_072cf0(int p, short art, short mindest, short ausnahme)
+       return r;
+     }
+   };
+-  struct HH { char b[0x5ef]; };
++  typedef HH_072cf0 HH;
+   extern HH *p_hh;
+   #pragma aux p_hh "d_1bc8f0"
+   short row;
+@@ -429,10 +430,10 @@ void f_072ec0(int p, short art, short mindest, short ausnahme)
+  * - Wichtige Variablen: Prüft Helden (c < 10) in d_1bc8f0 und Monster (10 <= c < 50, einschließlich
+  *   zweifeldriger Rücksegmente c >= 30) in d_1c2ed4.
+  === Ende Beschreibung === */
++struct HeroA6 { char raw[0x5ef]; };
++struct MonsterA6 { char raw[0x73]; };
+ void f_0730d0(int p, short mode)
+ {
+-  struct HeroA6 { char raw[0x5ef]; };
+-  struct MonsterA6 { char raw[0x73]; };
+   extern HeroA6 *heroesA6;
+   #pragma aux heroesA6 "d_1bc8f0"
+   extern MonsterA6 *monstersA6;
+@@ -517,10 +518,10 @@ void f_0730d0(int p, short mode)
+  * - Wichtige Variablen: Liest für jeden Zwischenpunkt des Strahls den Rasterwert in d_1bd984 und prüft bei
+  *   Objekten (0x32..0xc7) über f_07b580, ob man über sie hinwegschießen kann.
+  === Ende Beschreibung === */
++struct H5ef { char b[0x5ef]; };
++struct M73 { char b[0x73]; };
+ int f_073410(int p1, unsigned short p2, unsigned short p3, short *p4, short p5)
+ {
+-  struct H5ef { char b[0x5ef]; };
+-  struct M73 { char b[0x73]; };
+   extern H5ef *p_1bc8f0;
+   #pragma aux p_1bc8f0 "d_1bc8f0"
+   extern M73 *p_1c2ed4;
+diff --git a/src/cpp/gz_076a40_P1.CPP b/src/cpp/gz_076a40_P1.CPP
+index 411435d..58d2f2f 100755
+--- a/src/cpp/gz_076a40_P1.CPP
++++ b/src/cpp/gz_076a40_P1.CPP
+@@ -20,7 +20,7 @@ struct Q { char *buf; char pad[0x35]; Link *l39; char pad2[0x1077 - 0x3d]; int f
+ struct E { short a; short b; char c; int d; char e; int f; };
+ struct P { short z0; short idx; short n; short rst; E e[15]; int f_da; int f_de; int f_e2; char s_e6[16]; };
+ struct S { int f0; char *f4; char *f8; char pad[16]; char *f1c; char pad2[28]; };
+-#pragma pack()
++#pragma pack(1)
+ 
+ int f_04feb0(void *p1, void *p2, int p3, int p4, int p5, int p6, short *p7, short *p8, int p9);
+ int f_050580(void *p1, void *p2, short p3, short *p4, short *p5);
+diff --git a/src/cpp/gz_07a470_P1.CPP b/src/cpp/gz_07a470_P1.CPP
+index d07ceec..7139cf1 100755
+--- a/src/cpp/gz_07a470_P1.CPP
++++ b/src/cpp/gz_07a470_P1.CPP
+@@ -11,7 +11,7 @@
+ // gz_07a470.cpp (Schatten ueber Riva, Attic 1996) - Pass 1, Code 0x07A470-0x07A8A0
+ #include <string.h>
+ void *mark(const char *file, int line);
+-void *operator new(unsigned size, void *tag);
++void *operator new(size_t size, const void *tag);
+ void operator delete(void *p);
+ #pragma pack(1)
+ struct Ent { char a, b, c, d; };
+diff --git a/src/cpp/gz_07b370_P1.CPP b/src/cpp/gz_07b370_P1.CPP
+index b29058b..9bd0483 100755
+--- a/src/cpp/gz_07b370_P1.CPP
++++ b/src/cpp/gz_07b370_P1.CPP
+@@ -21,7 +21,7 @@
+ // gz_07b370.cpp (Schatten ueber Riva, Attic 1996) - Pass 1, Code 0x07B370-0x07CB00
+ #include <string.h>
+ void *mark(const char *file, int line);
+-void *operator new(unsigned size, void *tag);
++void *operator new(size_t size, const void *tag);
+ void operator delete(void *p);
+ #pragma pack(1)
+ struct Dir { short x, y; };
+diff --git a/src/cpp/gz_085d60_t1_P1.CPP b/src/cpp/gz_085d60_t1_P1.CPP
+index aa68e3c..4498845 100755
+--- a/src/cpp/gz_085d60_t1_P1.CPP
++++ b/src/cpp/gz_085d60_t1_P1.CPP
+@@ -18,7 +18,7 @@
+ // gz_085d60_t1.cpp (Schatten ueber Riva, Attic 1996) - Pass 1, Code 0x085D60-0x087270
+ #include <string.h>
+ void *mark(const char *file, int line);
+-void *operator new(unsigned size, void *tag);
++void *operator new(size_t size, const void *tag);
+ void operator delete(void *p);
+ int f_02ffa0(int p1);
+ short f_030080(int p1, int p2, int p3);
+diff --git a/src/cpp/gz_0baee0_marketha_rand910a_P1.CPP b/src/cpp/gz_0baee0_marketha_rand910a_P1.CPP
+index 24764bb..014037d 100755
+--- a/src/cpp/gz_0baee0_marketha_rand910a_P1.CPP
++++ b/src/cpp/gz_0baee0_marketha_rand910a_P1.CPP
+@@ -104,7 +104,7 @@ int f_0baf60(LX *p, unsigned idx)
+  * - f_0bb5b0 (0x0bb5b0)
+  * - f_0bb640 (0x0bb640)
+  === Ende Beschreibung === */
+-unsigned short f_0baf80(LX *p, unsigned short idx)
++int f_0baf80(LX *p, unsigned short idx)
+ {
+     unsigned t = idx - 1; int r = 0;
+     if (t < (unsigned)*(unsigned short *)(p->hdr + 8)) r = ((int *)p->tab)[t];
+diff --git a/src/cpp/gz_0beff0_P1.CPP b/src/cpp/gz_0beff0_P1.CPP
+index f73a1d0..77b5592 100755
+--- a/src/cpp/gz_0beff0_P1.CPP
++++ b/src/cpp/gz_0beff0_P1.CPP
+@@ -601,7 +601,7 @@ int f_0bf820(int o, int b, int c, ...)
+   int r;
+   short cs;
+   f_0ce7c0(I(&loc1));
+-  va_start(ap, c);
++  __builtin_va_start(*(va_list *)&ap, c);
+   f_0d5b50(0);
+   cs = c;
+   r = 0;
+@@ -642,7 +642,7 @@ int f_0bf8e0(M *p, int a, int b, int c, short d, ...)
+   f_0ce7c0(I(&loc));
+   p->i7a = 0;
+   r = 0;
+-  va_start(ap, d);
++  __builtin_va_start(*(va_list *)&ap, d);
+   if (a != 0) {
+     p->s80 = 0x20;
+     p->s7e = p->s80;
+@@ -673,7 +673,7 @@ int f_0bf980(M *p, int a, int b, int c, short d, ...)
+   int loc;
+   int r;
+   f_0ce7c0(I(&loc));
+-  va_start(ap, d);
++  __builtin_va_start(*(va_list *)&ap, d);
+   r = 0;
+   if (c != 0) {
+     if (f_0e9590(G, c) > 0) {
+@@ -703,7 +703,7 @@ int f_0bfa20(M *p, int a, int b, int c, short d, ...)
+   int loc;
+   int r;
+   f_0ce7c0(I(&loc));
+-  va_start(ap, d);
++  __builtin_va_start(*(va_list *)&ap, d);
+   r = 0;
+   if (c != 0) {
+     if (f_0e9590(G, c) > 0) {
+diff --git a/src/cpp/gz_0c9940_t1_P1.CPP b/src/cpp/gz_0c9940_t1_P1.CPP
+index 22660af..c9c3b99 100755
+--- a/src/cpp/gz_0c9940_t1_P1.CPP
++++ b/src/cpp/gz_0c9940_t1_P1.CPP
+@@ -13,8 +13,8 @@
+ // gz_0c9940_t1.cpp (Schatten ueber Riva, Attic 1996) - Pass 1, Code 0x0C9940-0x0CAB30
+ #include <string.h>
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new(unsigned size, void *tag);            // 0x014AB0
+-void *operator new[](unsigned size, void *tag);          // 0x014AC0
++void *operator new(size_t size, const void *tag);            // 0x014AB0
++void *operator new[](size_t size, const void *tag);          // 0x014AC0
+ void operator delete(void *p);                           // 0x014710
+ #pragma aux f_05ff60 parm [eax] [edx] [ebx] modify exact [eax];
+ #pragma aux f_0f2720 parm [eax] [edx] [ebx] [ecx] modify exact [eax];
+diff --git a/src/cpp/gz_0d0350_P1.CPP b/src/cpp/gz_0d0350_P1.CPP
+index 4f95689..535bec7 100755
+--- a/src/cpp/gz_0d0350_P1.CPP
++++ b/src/cpp/gz_0d0350_P1.CPP
+@@ -672,7 +672,7 @@ void f_0d0a90(int p1, short p2)
+  * - Rückgabewert: Zurückgegeben wird der Zeiger auf die gefundene Monsterstruktur in d_1c2ed4 oder 0, falls kein
+  *   passendes Monster existiert.
+  === Ende Beschreibung === */
+-short f_0d0ac0(signed char p1)
++int f_0d0ac0(signed char p1)
+ {
+     unsigned char *p;
+     char want;
+diff --git a/src/cpp/gz_108d10_rand910b_P1.CPP b/src/cpp/gz_108d10_rand910b_P1.CPP
+index 4be8062..ebc28d7 100755
+--- a/src/cpp/gz_108d10_rand910b_P1.CPP
++++ b/src/cpp/gz_108d10_rand910b_P1.CPP
+@@ -150,10 +150,12 @@ int f_109180(int p1, int p2)
+  * - Eingaben: Die Funktion erhält den this-Zeiger p1 sowie die Elementdaten (p2, p3, p4).
+  * - Rückgabewert: Die Funktion gibt den Zeiger auf den neu angelegten Eintrag oder einen Statuscode zurück.
+  === Ende Beschreibung === */
++struct Obj_1091c0 { signed char a; short b; };
++struct Reg_1091c0 { short count; Obj_1091c0 **list; };
+ void f_1091c0(void)
+ {
+-  struct Obj { signed char a; short b; };
+-  struct Reg { short count; Obj **list; };
++  typedef Obj_1091c0 Obj;
++  typedef Reg_1091c0 Reg;
+   extern Obj oac, ob0, ob4, ob8;
+   extern Reg r;
+ #pragma aux oac "d_1c03ac"
+diff --git a/src/cpp/gz_123080_P1.CPP b/src/cpp/gz_123080_P1.CPP
+index ddc1f6e..c62c3cc 100755
+--- a/src/cpp/gz_123080_P1.CPP
++++ b/src/cpp/gz_123080_P1.CPP
+@@ -2,7 +2,7 @@
+ // gz_123080.cpp (Schatten ueber Riva, Attic 1996) - Pass 1, Code 0x123080-0x123330
+ #include <string.h>
+ void *mark(const char *file, int line);
+-void *operator new(unsigned size, void *tag);
++void *operator new(size_t size, const void *tag);
+ void operator delete(void *p);
+ int f_120620(int p1);
+ int f_164cf0();
+diff --git a/src/cpp/gz_133de0_t3_P1.CPP b/src/cpp/gz_133de0_t3_P1.CPP
+index 9c983c5..36739f4 100755
+--- a/src/cpp/gz_133de0_t3_P1.CPP
++++ b/src/cpp/gz_133de0_t3_P1.CPP
+@@ -58,7 +58,7 @@ int f_134010(int a, unsigned b)
+ }
+ 
+ //@ f_134030
+-short f_134030(signed char a, short b, int c)
++int f_134030(signed char a, short b, int c)
+ {
+     if (b < (short)0x23) c = d_1c0dd4[b];
+     return c;
+diff --git a/src/cpp/gz_13aa40_P1.CPP b/src/cpp/gz_13aa40_P1.CPP
+index c34426e..5095abd 100755
+--- a/src/cpp/gz_13aa40_P1.CPP
++++ b/src/cpp/gz_13aa40_P1.CPP
+@@ -17,7 +17,7 @@
+ // P3 5/6 gleich (suche.py 26.10.2026, Basis gz_13aa40_P1.CPP)
+ // gz_13aa40.cpp (Schatten ueber Riva, Attic 1996) - Pass 1, Code 0x13AA40-0x13B180
+ void *mark(const char *file, int line);
+-void *operator new(unsigned size, void *tag);
++void *operator new(size_t size, const void *tag);
+ void operator delete(void *p);
+ 
+ struct SO { int a; int *p; char c[8]; int *q; char d[40]; };
+diff --git a/src/cpp/healer_nachlauf_P1.CPP b/src/cpp/healer_nachlauf_P1.CPP
+index 391709d..ff2c7d1 100755
+--- a/src/cpp/healer_nachlauf_P1.CPP
++++ b/src/cpp/healer_nachlauf_P1.CPP
+@@ -5,7 +5,7 @@
+ // Daten (Dateiname 0x1A3514) liegen noch im Sammelstück D10086 (dort kein zulässiger Schnitt, Fixup-Reihenfolge).
+ extern const char healer_file[];                         // 0x1A3514
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new(unsigned size, void *tag);            // 0x014AB0
++void *operator new(size_t size, const void *tag);            // 0x014AB0
+ struct Shop {                                            // 0x42 Bytes, Konstruktor 0x0DA910, Destruktor 0x0DA990
+     char b[0x42];
+     Shop(long a, long b_, long c, long d, short e, short f);
+diff --git a/src/cpp/hyperhlp_t1_P1.CPP b/src/cpp/hyperhlp_t1_P1.CPP
+index 01e1c56..6c9f70d 100755
+--- a/src/cpp/hyperhlp_t1_P1.CPP
++++ b/src/cpp/hyperhlp_t1_P1.CPP
+@@ -841,7 +841,7 @@ void f_09db40(int p1)
+  === Ende Beschreibung === */
+ int f_09db60(void)
+ {
+-    return ((int (*)(int))(*(int *)(*(int *)d_1be0bc + 0x30)))(d_1be0bc);
++    return ((int (*)(int))(*(int *)(*(int *)d_1be0bc + 0x30)))((int)d_1be0bc);
+ }
+ //@ f_09db70
+ /* === Beschreibung (Katalog) ===
+diff --git a/src/cpp/hyperhlp_t3_P1.CPP b/src/cpp/hyperhlp_t3_P1.CPP
+index a0721aa..708345b 100755
+--- a/src/cpp/hyperhlp_t3_P1.CPP
++++ b/src/cpp/hyperhlp_t3_P1.CPP
+@@ -1167,7 +1167,7 @@ int f_0a01a0(char *p1, char *p2)
+                         f_09f070(0, 0);
+                         f_09a400();
+                         f_0d26e0();
+-                        choice = f_0bf820(d_1c2c64, 0x200001d6, 2, 0x200001d8, 0x200001d7);
++                        choice = f_0bf820((int)d_1c2c64, 0x200001d6, 2, 0x200001d8, 0x200001d7);
+                         if (choice > 0) {
+                             f_0e4cb0();
+                             if (get_bfaf0() == 0) {
+@@ -1182,7 +1182,7 @@ int f_0a01a0(char *p1, char *p2)
+                                     f_0bf730((int)d_1c2c64, f_133fe0((int)d_1c3498, ((int *)d_1c008c)[1]));
+                                     err = 1;
+                                 } else {
+-                                    p_res = f_0bf820(d_1c2c64, f_133fe0((int)d_1c3498, ((int *)d_1c008c)[0]), 1, f_133fe0((int)d_1c3498, ((int *)d_1c008c)[0x6d]));
++                                    p_res = f_0bf820((int)d_1c2c64, f_133fe0((int)d_1c3498, ((int *)d_1c008c)[0]), 1, f_133fe0((int)d_1c3498, ((int *)d_1c008c)[0x6d]));
+                                 }
+                             }
+                             if (!err && p_res != -1) {
+diff --git a/src/cpp/import2_t1_P1.CPP b/src/cpp/import2_t1_P1.CPP
+index 8324af6..0de4d43 100755
+--- a/src/cpp/import2_t1_P1.CPP
++++ b/src/cpp/import2_t1_P1.CPP
+@@ -13,7 +13,7 @@
+ // import2.cpp (Schatten ueber Riva, Attic 1996) - Pass 1, Code 0x0A3A80-0x0A50E0
+ #include <string.h>
+ void *mark(const char *file, int line);
+-void *operator new(unsigned size, void *tag);
++void *operator new(size_t size, const void *tag);
+ void operator delete(void *p);
+ int f_014540(int,int,int);
+ #pragma aux f_014540 modify exact [eax ebx edx];
+diff --git a/src/cpp/import_error_P1.CPP b/src/cpp/import_error_P1.CPP
+index 36f518d..1ff27b0 100755
+--- a/src/cpp/import_error_P1.CPP
++++ b/src/cpp/import_error_P1.CPP
+@@ -21,7 +21,7 @@ typedef unsigned short ushort;
+ typedef unsigned int uint;
+ typedef unsigned long ulong;
+ typedef int int3;
+-typedef int bool;
++#define bool int
+ typedef int code();
+ #define true 1
+ #define false 0
+diff --git a/src/cpp/import_saveload_P1.CPP b/src/cpp/import_saveload_P1.CPP
+index a058d06..c3cc8e1 100755
+--- a/src/cpp/import_saveload_P1.CPP
++++ b/src/cpp/import_saveload_P1.CPP
+@@ -23,7 +23,7 @@ typedef unsigned short ushort;
+ typedef unsigned int uint;
+ typedef unsigned long ulong;
+ typedef int int3;
+-typedef int bool;
++#define bool int
+ typedef int code();
+ #define true 1
+ #define false 0
+diff --git a/src/cpp/itemdist_t3_P1.CPP b/src/cpp/itemdist_t3_P1.CPP
+index 7c12cae..4df601b 100755
+--- a/src/cpp/itemdist_t3_P1.CPP
++++ b/src/cpp/itemdist_t3_P1.CPP
+@@ -10,8 +10,8 @@
+ #include <string.h>
+ // RIVA_CLOBBER.H nur bei (SICHERT)-Namen: Pragmas daraus direkt einfuegen
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new(unsigned size, void *tag);            // 0x014AB0
+-void *operator new[](unsigned size, void *tag);          // 0x014AC0
++void *operator new(size_t size, const void *tag);            // 0x014AB0
++void *operator new[](size_t size, const void *tag);          // 0x014AC0
+ void operator delete(void *p);                           // 0x014710
+ // --- Aufgerufene (Parameterzahl aus clobber.tsv; Typen int = Annahme, nach Entwurf anpassen; "this" = 1. Parameter) ---
+ int f_01e0c0();                                         // reg - stapel 0
+diff --git a/src/cpp/loc_ent2_neu_P1.CPP b/src/cpp/loc_ent2_neu_P1.CPP
+index 7c1155e..d24acf6 100755
+--- a/src/cpp/loc_ent2_neu_P1.CPP
++++ b/src/cpp/loc_ent2_neu_P1.CPP
+@@ -17,7 +17,7 @@
+ extern const char d_1a5234[];
+ #define loc_ent2_file d_1a5234
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new[](unsigned size, void *tag);          // 0x014AC0
++void *operator new[](size_t size, const void *tag);          // 0x014AC0
+ void operator delete(void *p);                           // 0x014710
+ 
+ extern RivaFileManager d_1c2098;
+diff --git a/src/cpp/loc_entr_neu_P1.CPP b/src/cpp/loc_entr_neu_P1.CPP
+index 88124b9..c61b69a 100755
+--- a/src/cpp/loc_entr_neu_P1.CPP
++++ b/src/cpp/loc_entr_neu_P1.CPP
+@@ -15,7 +15,7 @@
+ extern const char d_1a5254[];
+ #define loc_entr_file d_1a5254
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new(unsigned size, void *tag);            // 0x014AB0
++void *operator new(size_t size, const void *tag);            // 0x014AB0
+ void operator delete(void *p);                           // 0x014710
+ struct Ent { short f_044c90(int id, int n); };
+ struct Game { Ent *f_039320(int id); short f_0d54f0(int id); long f_0de7d0(int k); };
+diff --git a/src/cpp/menu_P1.CPP b/src/cpp/menu_P1.CPP
+index 08a8753..09f079b 100755
+--- a/src/cpp/menu_P1.CPP
++++ b/src/cpp/menu_P1.CPP
+@@ -13,8 +13,8 @@
+ #include <string.h>
+ // RIVA_CLOBBER.H nur bei (SICHERT)-Namen: Pragmas daraus direkt einfuegen
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new(unsigned size, void *tag);            // 0x014AB0
+-void *operator new[](unsigned size, void *tag);          // 0x014AC0
++void *operator new(size_t size, const void *tag);            // 0x014AB0
++void *operator new[](size_t size, const void *tag);          // 0x014AC0
+ void operator delete(void *p);                           // 0x014710
+ // --- Aufgerufene (Parameterzahl aus clobber.tsv; Typen int = Annahme, nach Entwurf anpassen; "this" = 1. Parameter) ---
+ int f_011350(int p1, int p2, int p3);                   // reg eax edx ebx stapel 0
+diff --git a/src/cpp/misc_b_P1.CPP b/src/cpp/misc_b_P1.CPP
+index 5982c93..80aef90 100755
+--- a/src/cpp/misc_b_P1.CPP
++++ b/src/cpp/misc_b_P1.CPP
+@@ -146,7 +146,7 @@ void draw670(int,int,int,int);
+     #pragma aux f_0e9660 modify [eax ebx ecx edx];
+     #pragma aux f_0d3df6 parm [edx] [ebx] [eax];
+ clear670((void*)d_1a34e0);f_09a400();draw670((int)&d_1c38b0,(int)d_1b8228,0xf,0xc);
+-    f_0d3df6((const char *)&d_1c2e78, 5, (int)d_1b8236);
++    f_0d3df6((int)&d_1c2e78, 5, (const char *)d_1b8236);
+     f_0d451f((int)&d_1c2e78);
+ }
+ //@ f_0ce250
+diff --git a/src/cpp/monster_nachlauf_P1.CPP b/src/cpp/monster_nachlauf_P1.CPP
+index 3f29eea..e2c4319 100755
+--- a/src/cpp/monster_nachlauf_P1.CPP
++++ b/src/cpp/monster_nachlauf_P1.CPP
+@@ -14,7 +14,7 @@
+ extern const char d_1a5914[];
+ #define monster_file d_1a5914
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new[](unsigned size, void *tag);          // 0x014AC0
++void *operator new[](size_t size, const void *tag);          // 0x014AC0
+ void operator delete(void *p);                           // 0x014710
+ 
+ extern RivaFileManager d_1c2098;
+diff --git a/src/cpp/mosaic_P1.CPP b/src/cpp/mosaic_P1.CPP
+index 6a40556..c40245a 100755
+--- a/src/cpp/mosaic_P1.CPP
++++ b/src/cpp/mosaic_P1.CPP
+@@ -11,8 +11,8 @@
+ #include <bios.h>
+ #pragma inline_depth(0)
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new(unsigned size, void *tag);            // 0x014AB0
+-void *operator new[](unsigned size, void *tag);          // 0x014AC0
++void *operator new(size_t size, const void *tag);            // 0x014AB0
++void *operator new[](size_t size, const void *tag);          // 0x014AC0
+ void operator delete(void *p);                           // 0x014710
+ 
+ 
+diff --git a/src/cpp/options_t2_P1.CPP b/src/cpp/options_t2_P1.CPP
+index c79bd10..c97ba35 100755
+--- a/src/cpp/options_t2_P1.CPP
++++ b/src/cpp/options_t2_P1.CPP
+@@ -20,7 +20,7 @@
+ #include <stdlib.h>
+ #include <bios.h>
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new(unsigned size, void *tag);            // 0x014AB0
++void *operator new(size_t size, const void *tag);            // 0x014AB0
+ void operator delete(void *p);                           // 0x014710
+ int f_012700(int p1, int p2);
+ int f_012870(int p1, int p2);
+diff --git a/src/cpp/panel_gz0db7b0_P1.CPP b/src/cpp/panel_gz0db7b0_P1.CPP
+index 0b8ecdb..3cfdf21 100755
+--- a/src/cpp/panel_gz0db7b0_P1.CPP
++++ b/src/cpp/panel_gz0db7b0_P1.CPP
+@@ -16,8 +16,8 @@
+ // panel.cpp (Schatten ueber Riva, Attic 1996) - Pass 1, Code 0x0DADE0-0x0DB7B0
+ #include <string.h>
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new(unsigned size, void *tag);            // 0x014AB0
+-void *operator new[](unsigned size, void *tag);          // 0x014AC0
++void *operator new(size_t size, const void *tag);            // 0x014AB0
++void *operator new[](size_t size, const void *tag);          // 0x014AC0
+ void operator delete(void *p);                           // 0x014710
+ void *f_145300(void *p, int c, unsigned n);              // memset
+ int f_0a2230(int p1, int p2);
+@@ -415,8 +415,8 @@ void f_0db710()
+ // gz_0db7b0.cpp (Schatten ueber Riva, Attic 1996) - Pass 1, Code 0x0DB7B0-0x0DC650
+ #include <string.h>
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new(unsigned size, void *tag);            // 0x014AB0
+-void *operator new[](unsigned size, void *tag);          // 0x014AC0
++void *operator new(size_t size, const void *tag);            // 0x014AB0
++void *operator new[](size_t size, const void *tag);          // 0x014AC0
+ void operator delete(void *p);                           // 0x014710
+ int ag700_1_f_032470(int p1, int p2, int p3);
+ int ag700_1_f_0324e0(int p1, int p2, int p3);
+diff --git a/src/cpp/party4_neu_P1.CPP b/src/cpp/party4_neu_P1.CPP
+index 95fe7c3..e4f5245 100755
+--- a/src/cpp/party4_neu_P1.CPP
++++ b/src/cpp/party4_neu_P1.CPP
+@@ -16,7 +16,7 @@
+ extern const char d_1a6344[];
+ #define party4_file d_1a6344
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new[](unsigned size, void *tag);          // 0x014AC0
++void *operator new[](size_t size, const void *tag);          // 0x014AC0
+ void operator delete(void *p);                           // 0x014710
+ struct Obj { int x; };
+ extern Obj *d_1c0004;
+diff --git a/src/cpp/ship3_t1_P1.CPP b/src/cpp/ship3_t1_P1.CPP
+index 1f506b2..99e9dc0 100755
+--- a/src/cpp/ship3_t1_P1.CPP
++++ b/src/cpp/ship3_t1_P1.CPP
+@@ -90,10 +90,11 @@ void f_1087c0(void);
+  * - Eingaben: Die Funktion erhält den this-Zeiger p1, den Ereigniscode p2 sowie einen Aktionszeiger p3.
+  * - Rückgabewert: Die Funktion gibt den Statuscode der ausgeführten Interaktion zurück.
+  === Ende Beschreibung === */
++struct Raw_107380 {int v;char *p[13];int end;};
+ int f_107380(int p1, unsigned short p2)
+ {
+     int r = 0;
+-    struct Raw {int v;char *p[13];int end;};
++    typedef Raw_107380 Raw;
+     Raw *f_125400(Raw*,const char*,const char*,const char*);int f_1254a0(Raw*,int);
+     struct F{Raw inner,outer;}frame;
+     struct E{static int eq(int a,int b){return b == a?1:0;} static int eqc(signed char a,int b){signed char aa=a;return b==aa?1:0;} static int eq0(signed char a){int b=d_1c037c;return eq(a,b);}};
+diff --git a/src/cpp/star1_t2_P1.CPP b/src/cpp/star1_t2_P1.CPP
+index 2d8b47d..4ab6e18 100755
+--- a/src/cpp/star1_t2_P1.CPP
++++ b/src/cpp/star1_t2_P1.CPP
+@@ -166,9 +166,10 @@ void f_116f90(int p1)
+  * - Rückgabewert: Keiner (void).
+  * - Wichtige Variablen: a, b (beteiligte Helden), d_1c0968, d_1c096c, d_1c0970 (Dialog-Fortschrittsflags).
+  === Ende Beschreibung === */
++struct Raw650 {int f0;char *p[13];short end;};
+ void f_117080(int p1)
+ {
+-    struct Raw650 {int f0;char *p[13];short end;}; Raw650 ob; Raw650 *f_125400(Raw650 *,const char *,const char *,const char *); void f_1254a0(Raw650 *,int); f_125400(&ob,d_1c349c,d_1c3870,d_1c3498);
++    Raw650 ob; Raw650 *f_125400(Raw650 *,const char *,const char *,const char *); void f_1254a0(Raw650 *,int); f_125400(&ob,d_1c349c,d_1c3870,d_1c3498);
+     int a = f_1155d0(p1, 1);
+     int b = f_039580(d_1c0004, 1, 1);
+     if (EQ(d_1c0954, 1) && EQ(d_1c0958, 0)) {
+@@ -581,7 +582,7 @@ void f_117c60()
+         } else {
+             f_0e9300(DB, DS1, 0x2e000091);
+         }
+-        s = ((short (*)(...))f_0bf820)((int)&d_1c2c64,
++        s = ((short (*)(int, ...))f_0bf820)((int)&d_1c2c64,
+             f_133fe0((int)d_1c3498, DS1), 3,
+             0x2e000092, 0x2e000093, 0x2e000094);
+         switch ((short)(s + 1)) {
+diff --git a/src/cpp/stock_neu_P1.CPP b/src/cpp/stock_neu_P1.CPP
+index a051261..5a67f67 100755
+--- a/src/cpp/stock_neu_P1.CPP
++++ b/src/cpp/stock_neu_P1.CPP
+@@ -16,7 +16,7 @@
+ #include <string.h>
+ extern const char stock_file[] = "p:\\riva\\source\\cpp\\stock.cpp";   // 0x1A7DD8
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new(unsigned size, void *tag);            // 0x014AB0
++void *operator new(size_t size, const void *tag);            // 0x014AB0
+ void operator delete(void *p);                           // 0x014710
+ struct Msg { void f_0bf730(long code); };
+ extern Msg d_1c2c64;                                     // Meldungen
+diff --git a/src/cpp/street_P1.CPP b/src/cpp/street_P1.CPP
+index ad7b9c9..07b50a3 100755
+--- a/src/cpp/street_P1.CPP
++++ b/src/cpp/street_P1.CPP
+@@ -1,18 +1,18 @@
+ /* === Beschreibung (Katalog) ===
+  * Einheit street (0x11E500-0x11E6D0)
+  *
+- * �berblick
+- * Die Einheit street (im Original street.cpp) umfasst die zentrale Auswahl- und Startfunktion f�r zuf�llige
+- * Stra�enbegegnungen w�hrend des Stadtrundgangs in Riva.
++ * Überblick
++ * Die Einheit street (im Original street.cpp) umfasst die zentrale Auswahl- und Startfunktion für zufällige
++ * Straßenbegegnungen während des Stadtrundgangs in Riva.
+  === Ende Beschreibung === */
+ // P3 0/1 gleich (suche.py 25.10.2026, Basis street_P1.CPP)
+ // I9: aus STREET.CPP uebernommen (Stufe-2-Stand), Marken 1 neu
+ // street.cpp (0x11E500-0x11E6D0)
+ #include <stdarg.h>
+ #include "R_FIX.H"
+-extern "C" void *memset(void *p, int c, unsigned n);
++extern "C" void *memset(void *p, int c, size_t n);
+ short f_1457e0(short n);                                 // Zufallszahl 1..n
+-extern long d_1c0a3c[21];                                // Stra�enflags
++extern long d_1c0a3c[21];                                // Straßenflags
+ extern signed char d_1c0a28, d_1c0a2c, d_1c0a30, d_1c0a34, d_1c0a38;
+ extern short d_1c0a90[3];                                // die letzten drei Ereignisse
+ extern void (*d_1a7e38[])();                             // Ereignistabelle (eigene Daten, vorerst extern)
+@@ -26,29 +26,29 @@ static inline int EQBF(const signed char &x,int v){return x==v;}
+ #define EQB(x,v) EQBF((x),(v))
+ //@ f_11e500
+ /* === Beschreibung (Katalog) ===
+- * - Aufgabe im Spiel: Pr�ft beim Betreten eines Stra�enabschnitts in Riva mit einer Wahrscheinlichkeit von 1 zu
+- *   30 (f_1457e0(30) == 1), ob eine zuf�llige Stra�enbegegnung ausgel�st wird, sofern Stra�enbegegnungen nicht
+- *   global gesperrt sind (d_1c0a28 == 0). Dazu markiert die Funktion zun�chst alle �ber die variable
+- *   Argumentliste �bergebenen, an diesem Ort m�glichen Ereignis-Kennungen (1..20) in der Freigabetabelle
++ * - Aufgabe im Spiel: Prüft beim Betreten eines Straßenabschnitts in Riva mit einer Wahrscheinlichkeit von 1 zu
++ *   30 (f_1457e0(30) == 1), ob eine zufällige Straßenbegegnung ausgelöst wird, sofern Straßenbegegnungen nicht
++ *   global gesperrt sind (d_1c0a28 == 0). Dazu markiert die Funktion zunächst alle über die variable
++ *   Argumentliste übergebenen, an diesem Ort möglichen Ereignis-Kennungen (1..20) in der Freigabetabelle
+  *   d_1c0a3c, streicht bereits erledigte oder durch Story-Flags (d_1c0a2c bis d_1c0a38) gesperrte Ereignisse
+- *   sowie die letzten drei bereits eingetretenen Begegnungen (d_1c0a90[0..2]) heraus, w�hlt aus den
+- *   verbleibenden Kandidaten zuf�llig ein Ereignis aus, tr�gt es in die Historie d_1c0a90 ein und ruft die
+- *   zugeh�rige Ereignisfunktion �ber die Sprungtabelle d_1a7e38[r]() auf.
++ *   sowie die letzten drei bereits eingetretenen Begegnungen (d_1c0a90[0..2]) heraus, wählt aus den
++ *   verbleibenden Kandidaten zufällig ein Ereignis aus, trägt es in die Historie d_1c0a90 ein und ruft die
++ *   zugehörige Ereignisfunktion über die Sprungtabelle d_1a7e38[r]() auf.
+  * - Eingaben: short n (Anzahl der nachfolgenden Ereignis-Kennungen), ... (n Werte vom Typ short mit den am
+- *   aktuellen Stra�enpunkt zul�ssigen Ereignis-IDs im Bereich 1..20).
+- * - R�ckgabewert: Keiner (void).
++ *   aktuellen Straßenpunkt zulässigen Ereignis-IDs im Bereich 1..20).
++ * - Rückgabewert: Keiner (void).
+  * - Wichtige Variablen:
+- *   - d_1c0a3c (long[21]): Kandidatenfeld f�r die Ereignis-Kennungen 1..20 (1 = am aktuellen Ort m�glich, 0 =
++ *   - d_1c0a3c (long[21]): Kandidatenfeld für die Ereignis-Kennungen 1..20 (1 = am aktuellen Ort möglich, 0 =
+  *     ausgeschlossen).
+- *   - d_1c0a28 (signed char): Globaler Sperrschalter f�r Stra�enbegegnungen (0 = Begegnungen erlaubt).
+- *   - d_1c0a2c, d_1c0a30, d_1c0a34, d_1c0a38 (signed char): Story-Fortschrittsflags f�r die gestaffelten
+- *     Stra�enereignisse 3, 4, 5 und 6 (wobei Ereignis 4 Vorrang vor 5 und 6 hat und Ereignis 5 Vorrang vor 6).
+- *   - d_1c0a90 (short[3]): Ringpuffer der letzten drei ausgel�sten Stra�enereignisse zur Vermeidung
++ *   - d_1c0a28 (signed char): Globaler Sperrschalter für Straßenbegegnungen (0 = Begegnungen erlaubt).
++ *   - d_1c0a2c, d_1c0a30, d_1c0a34, d_1c0a38 (signed char): Story-Fortschrittsflags für die gestaffelten
++ *     Straßenereignisse 3, 4, 5 und 6 (wobei Ereignis 4 Vorrang vor 5 und 6 hat und Ereignis 5 Vorrang vor 6).
++ *   - d_1c0a90 (short[3]): Ringpuffer der letzten drei ausgelösten Straßenereignisse zur Vermeidung
+  *     unmittelbarer Wiederholungen.
+- *   - d_1a7e38 (void (*[])()): Funktionszeigertabelle der Stra�enbegegnungen in Riva.
+- *   - Hinweis (Originalfehler): Die Z�hlschleife for (i = 0; i < 20; i++) pr�ft nur die Indizes 0..19 statt
+- *     1..20. Dadurch wird das Ereignis 20 (0x14, das u. a. in cityriva_t1 und gz_0478d0 �bergeben wird) bei der
+- *     Ermittlung von cnt nicht mitgez�hlt und f�llt unter den Tisch, sobald alle anderen �bergebenen Kandidaten
++ *   - d_1a7e38 (void (*[])()): Funktionszeigertabelle der Straßenbegegnungen in Riva.
++ *   - Hinweis (Originalfehler): Die Zählschleife for (i = 0; i < 20; i++) prüft nur die Indizes 0..19 statt
++ *     1..20. Dadurch wird das Ereignis 20 (0x14, das u. a. in cityriva_t1 und gz_0478d0 übergeben wird) bei der
++ *     Ermittlung von cnt nicht mitgezählt und fällt unter den Tisch, sobald alle anderen übergebenen Kandidaten
+  *     bereits in d_1c0a90[0..2] stehen.
+  === Ende Beschreibung === */
+ void f_11e500(short n, ...)
+diff --git a/src/cpp/table_vorlauf_P1.CPP b/src/cpp/table_vorlauf_P1.CPP
+index 383d374..0c08014 100755
+--- a/src/cpp/table_vorlauf_P1.CPP
++++ b/src/cpp/table_vorlauf_P1.CPP
+@@ -15,7 +15,7 @@
+ #include <string.h>
+ 
+ void *mark(const char *file, int line);                 // 0x014B10
+-void *operator new[](unsigned size, void *tag);          // 0x014AC0
++void *operator new[](size_t size, const void *tag);          // 0x014AC0
+ 
+ 
+ extern RivaFileManager d_1c2098;
+diff --git a/src/cpp/tdmalloc_neu_P1.CPP b/src/cpp/tdmalloc_neu_P1.CPP
+index 6823988..20dc386 100755
+--- a/src/cpp/tdmalloc_neu_P1.CPP
++++ b/src/cpp/tdmalloc_neu_P1.CPP
+@@ -26,6 +26,8 @@ char *f_120640(char *p1);
+ int f_144bf0(const char *a, const char *b);
+ int f_15e469(const char *a, const char *b);
+ int f_15fdd5(int a, int b, int c, int d);
++int f_15e65b(void *buf, int sz, int cnt, int fp);
++int f_1452bc(int fd);
+ int f_15e836(int a);
+ int f_14572e(char *, const char *, ...);
+ void  f_160320(void *buf);
+@@ -54,10 +56,11 @@ extern int d_1a9900, d_1a9904, d_1a9908;
+  * - Wichtige Variablen:
+  *   - d_1c0ae0: Globaler Zähler der aktuell von der 3D-Engine belegten Heap-Blöcke.
+  === Ende Beschreibung === */
+-void f_11f570(int p1, int p2, int p3, int p4)
++int f_11f570(int p1, int p2, int p3, int p4)
+ {
+-    f_014540(p1, p2, p4);
++    int r = f_014540(p1, p2, p4);
+     ++d_1c0ae0;
++    return r;
+ }
+ 
+ //@ f_11f580
+@@ -177,15 +180,15 @@ void f_11f6e0()
+     d_1c27a8[0] = 0;
+     if (strcmp(p, d_1c0b00) == 0) {
+         sprintf(d_1c27a8, d_1b837b, d_1a9674, p + 10, p + 10);
+-        FILE *f = (FILE *)f_15e469(d_1c27a8, d_1b8383); // Port: virtuellen DOS-Pfad auf Spielordner abbilden
++        int f = f_15e469(d_1c27a8, d_1b8383); // Port: virtuellen DOS-Pfad auf Spielordner abbilden
+         if (f) {
+-            long n = filelength(fileno(f));
++            long n = f_1452bc(*(int *)(f + 0x10));
+             // Fruehe Port-Spielstaende enthalten leere Szenendateien.
+-            if (n <= 0) { fclose(f); return; }
++            if (n <= 0) { f_15e836(f); return; }
+             char *buf = new (mark(d_1a7f38, 330)) char[n];
+             if (buf) {
+-                fread(buf, 1, n, f);
+-                fclose(f);
++                f_15e65b(buf, 1, n, f);
++                f_15e836(f);
+                 f_160320(buf);
+                 delete [] buf;
+             }
+diff --git a/src/cpp/tdminit2_P1.CPP b/src/cpp/tdminit2_P1.CPP
+index 77e1847..55543e9 100755
+--- a/src/cpp/tdminit2_P1.CPP
++++ b/src/cpp/tdminit2_P1.CPP
+@@ -179,7 +179,7 @@ char *f_120620(short p1);
+ void f_121050(void);
+ void f_11fd40(int p1, int p2);
+ int __stdcall f_11f560(int p1);
+-void f_11f570(int p1, int p2, int p3, int p4);
++int f_11f570(int p1, int p2, int p3, int p4);
+ void f_11f580(int p1);
+ void f_11f590(int p1, int p2, int p3);
+ int f_164994(int p1, int p2, int p3);
+diff --git a/src/cpp/tower1_t2_P1.CPP b/src/cpp/tower1_t2_P1.CPP
+index af31b70..5b2128a 100755
+--- a/src/cpp/tower1_t2_P1.CPP
++++ b/src/cpp/tower1_t2_P1.CPP
+@@ -725,11 +725,12 @@ int f_12c050() {
+  * - Rückgabewert: Die Funktion gibt im Register EAX den Zeiger auf den Anführer der postierten Teilgruppe zurück
+  *   oder 0, falls niemand postiert ist.
+  === Ende Beschreibung === */
+-void f_12c070() {
++int f_12c070() {
+     short s = f_0de020((int)f_12c030, (int)&d_1c2470);
+     int p = s;
+     if (s != 0) p = d_1c2470;
+-    if (p != 0) f_038c40(p);
++    if (p != 0) return f_038c40(p);
++    return p;
+ }
+ //@ f_12c0a0
+ /* === Beschreibung (Katalog) ===
+diff --git a/src/cpp/tower4_t1_P1.CPP b/src/cpp/tower4_t1_P1.CPP
+index e1bfb7f..91122f9 100755
+--- a/src/cpp/tower4_t1_P1.CPP
++++ b/src/cpp/tower4_t1_P1.CPP
+@@ -122,6 +122,7 @@ static inline int EQBF(const signed char &x,int v){return x==v;}
+  *   von Heldennamen in Dialogtexte; zahlreiche globale Statusflags (d_1c0d9c, d_1c0da0, d_1c0da4, d_1c0da8,
+  *   d_1c0db4, d_1c0dd0) steuern den Fortschritt der Rätsel und Kämpfe.
+  === Ende Beschreibung === */
++struct Raw_131f30 { int v; char *p[13]; int end; };
+ int f_131f30(int p1, unsigned short p2)
+ {
+ /* call650_133890 hoisted */
+@@ -130,7 +131,7 @@ int f_131f30(int p1, unsigned short p2)
+ #pragma aux call650_1337c0 "f_1337c0" parm [edx] [eax] modify exact [eax edx]
+     int f_0bf980(int, ...); int f_131e90(); short f_133fc0();
+     int f_044890(int, int); void f_1332c0(int);
+-    struct Raw { int v; char *p[13]; int end; };
++    typedef Raw_131f30 Raw;
+     Raw *f_125400(Raw *, void *, void *, void *); int f_1254a0(Raw *, int);
+     struct Eq { static int eq(int x, int y) { return x == y ? 1 : 0; }
+                 static int eq_rev(int x, int y) { return y == x ? 1 : 0; }
+diff --git a/src/cpp/tower4_t2_P1.CPP b/src/cpp/tower4_t2_P1.CPP
+index ccd1ced..d8c4bed 100755
+--- a/src/cpp/tower4_t2_P1.CPP
++++ b/src/cpp/tower4_t2_P1.CPP
+@@ -13,7 +13,7 @@
+ // tower4_t2.cpp (Schatten ueber Riva, Attic 1996) - Pass 1, Code 0x1332C0-0x133DE0
+ #include <string.h>
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new(unsigned size, void *tag);            // 0x014AB0
++void *operator new(size_t size, const void *tag);            // 0x014AB0
+ void operator delete(void *p);                           // 0x014710
+ void f_014710(void *p);
+ #include "RIVACTX.H"   // 0x3a Bytes; Ctor f_125400, Dtor f_1254a0
+diff --git a/src/cpp/unilist_neu_P1.CPP b/src/cpp/unilist_neu_P1.CPP
+index dc1fee5..48c8fea 100755
+--- a/src/cpp/unilist_neu_P1.CPP
++++ b/src/cpp/unilist_neu_P1.CPP
+@@ -6,7 +6,7 @@
+ extern const char d_1a8e08[];
+ #define unilist_file d_1a8e08
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new[](unsigned size, void *tag);          // 0x014AC0
++void *operator new[](size_t size, const void *tag);          // 0x014AC0
+ void operator delete(void *p);                           // 0x014710
+ struct UniList {
+     short err;                                           // +0x00
+diff --git a/src/cpp/use3_P1.CPP b/src/cpp/use3_P1.CPP
+index 4625c1f..34e893d 100755
+--- a/src/cpp/use3_P1.CPP
++++ b/src/cpp/use3_P1.CPP
+@@ -15,7 +15,7 @@
+ // P2 Koepfe Stufe 3 (Fable K): 13 gleich (vorher 13), Rest 165 (vorher 168)
+ // use3.cpp (Schatten ueber Riva, Attic 1996) - Pass 1, Code 0x13B180-0x13BB70
+ void *mark(const char *file, int line);
+-void *operator new(unsigned size, void *tag);
++void *operator new(size_t size, const void *tag);
+ void operator delete(void *p);
+ #define EQI(x,v) (((x)==(v))?1:0)
+ struct SO { int a; int *p; char c[52]; };
+diff --git a/src/cpp/use_t1_P1.CPP b/src/cpp/use_t1_P1.CPP
+index 6488a6a..1e0a813 100755
+--- a/src/cpp/use_t1_P1.CPP
++++ b/src/cpp/use_t1_P1.CPP
+@@ -152,7 +152,7 @@ short f_03d860(int p1, int p2, int p3);
+ short f_145760(int p1, int p2);
+ int f_10ce80(int p1, int p2, int p3);
+ int f_1459d0(int p1, int p2);
+-extern "C" unsigned short f_0bf820(void *, ...);
++extern "C" unsigned short f_0bf820(int, ...);
+ void f_1374f0(int p1, int p2);
+ short f_1364f0(int p1, int p2);
+ short f_136720(int p1, int p2);
+diff --git a/src/cpp/use_t2_P1.CPP b/src/cpp/use_t2_P1.CPP
+index eb053c7..a38aa01 100755
+--- a/src/cpp/use_t2_P1.CPP
++++ b/src/cpp/use_t2_P1.CPP
+@@ -604,9 +604,9 @@ short f_136e60(int p1, int p2)
+  * - Rückgabewert: Gibt den Index in d_1a92d0 (in Register AX) oder -1 zurück.
+  * - Wichtige Variablen: Keine lokalen Variablen.
+  === Ende Beschreibung === */
+-void f_136e80(int p1, int p2)
++int f_136e80(int p1, int p2)
+ {
+-    f_149360((short)p2, (int)d_1a92d0);
++    return f_149360((short)p2, (int)d_1a92d0);
+ }
+ //@ f_136e90
+ /* === Beschreibung (Katalog) ===
+diff --git a/src/cpp/vslider_neu_P1.CPP b/src/cpp/vslider_neu_P1.CPP
+index 3bb007e..c385dcb 100755
+--- a/src/cpp/vslider_neu_P1.CPP
++++ b/src/cpp/vslider_neu_P1.CPP
+@@ -13,7 +13,7 @@
+ extern const char d_1a946c[];
+ #define vslider_file d_1a946c
+ void *mark(const char *file, int line);                  // 0x014B10
+-void *operator new(unsigned size, void *tag);            // 0x014AB0
++void *operator new(size_t size, const void *tag);            // 0x014AB0
+ #include "RIVAIMG.H"     // 0x0FAC80
+ 
+ struct Reg { void f_050580(int p2, int idx, void *a, void *b);
+diff --git a/src/cpp/zmain_P1.CPP b/src/cpp/zmain_P1.CPP
+index 60353b3..0cecfab 100755
+--- a/src/cpp/zmain_P1.CPP
++++ b/src/cpp/zmain_P1.CPP
+@@ -431,20 +431,22 @@ void f_143520()
+  * - Wichtige Variablen:
+  *   - r, s: Register- und Segmentregisterstruktur für den DOS-Interrupt-Aufruf f_165d73.
+  === Ende Beschreibung === */
++struct WORDREGS_143990 { unsigned short ax, _1, bx, _2, cx, _3, dx, _4, si, _5, di, _6; unsigned int cflag; };
++struct DWORDREGS_143990 { unsigned int eax, ebx, ecx, edx, esi, edi, cflag; };
++union REGS_143990 { struct DWORDREGS_143990 x; struct WORDREGS_143990 w; };
++struct SREGS_143990 { unsigned short es, cs, ss, ds, fs, gs; };
+ void __far *f_143990()
+ {
+-    struct WORDREGS { unsigned short ax, _1, bx, _2, cx, _3, dx, _4, si, _5, di, _6; unsigned int cflag; };
+-    struct DWORDREGS { unsigned int eax, ebx, ecx, edx, esi, edi, cflag; };
+-    union REGS { struct DWORDREGS x; struct WORDREGS w; };
+-    struct SREGS { unsigned short es, cs, ss, ds, fs, gs; };
+-    void seg_149caa(struct SREGS *s);
++    typedef REGS_143990 REGS;
++    typedef SREGS_143990 SREGS;
++    void seg_149caa(SREGS *s);
+     #pragma aux seg_149caa "f_149caa" parm [eax] modify exact [eax];
+-    int dos_165d73(union REGS *in, union REGS *out, struct SREGS *s);
++    int dos_165d73(REGS *in, REGS *out, SREGS *s);
+     #pragma aux dos_165d73 "f_165d73" parm [eax] [edx] [ebx] modify exact [eax edx ebx];
+     void mem_145300(void *p, int c, unsigned n);
+     #pragma aux mem_145300 "f_145300" parm [eax] [edx] [ebx] modify exact [eax edx ebx];
+-    union REGS r;
+-    struct SREGS s;
++    REGS r;
++    SREGS s;
+ 
+     mem_145300(&r, 0, 0x1c);
+     mem_145300(&s, 0, 0xc);
+diff --git a/src/inc/RIVAMEM.H b/src/inc/RIVAMEM.H
+index 8cb1d1c..966860d 100755
+--- a/src/inc/RIVAMEM.H
++++ b/src/inc/RIVAMEM.H
+@@ -3,7 +3,7 @@
+ #ifndef RIVAMEM_H
+ #define RIVAMEM_H
+ void *mark(const char *file, int line);
+-void *operator new(unsigned size, void *tag);
+-void *operator new[](unsigned size, void *tag);
++void *operator new(size_t size, const void *tag);
++void *operator new[](size_t size, const void *tag);
+ void operator delete(void *p);
+ #endif
+diff --git a/src/inc/RIVA_KOEPFE.H b/src/inc/RIVA_KOEPFE.H
+index 924070c..aae388d 100755
+--- a/src/inc/RIVA_KOEPFE.H
++++ b/src/inc/RIVA_KOEPFE.H
+@@ -14,8 +14,8 @@ struct Ent; struct Thing; struct Obj; struct Cnt; struct Game; struct Img; struc
+ // ---------------- Speicher / new / delete ----------------
+ void  operator delete(void *p);                                    // 0x014710, 212 Aufrufer
+ void *mark(const char *file, int line);                            // 0x014B10, 138 Aufrufer
+-void *operator new(unsigned size, void *tag);                      // 0x014AB0, 106 Aufrufer
+-void *operator new[](unsigned size, void *tag);                    // 0x014AC0, 76 Aufrufer
++void *operator new(size_t size, const void *tag);                      // 0x014AB0, 106 Aufrufer
++void *operator new[](size_t size, const void *tag);                    // 0x014AC0, 76 Aufrufer
+ void *f_014540(int n, void *fi, int line);                         // 0x014540, 50 Aufrufer (Puffer holen; Name ?)
+ 
+ // Ctx: 0x3C Bytes, "Kontext" (Konstruktor/Destruktor unter Speicher, da new/delete-Paar)
+diff --git b/src/inc/io.h b/src/inc/io.h
+new file mode 100755
+index 0000000..955d705
+--- /dev/null
++++ b/src/inc/io.h
+@@ -0,0 +1,36 @@
++#ifndef RIVA_COMPAT_IO_H
++#define RIVA_COMPAT_IO_H
++
++#ifdef _WIN32
++#include_next <io.h>
++#else
++#include <unistd.h>
++#include <fcntl.h>
++#include <sys/stat.h>
++
++#ifndef O_BINARY
++#define O_BINARY 0
++#endif
++#ifndef _O_BINARY
++#define _O_BINARY 0
++#define _O_RDONLY O_RDONLY
++#define _O_WRONLY O_WRONLY
++#define _O_RDWR   O_RDWR
++#define _O_CREAT  O_CREAT
++#define _O_TRUNC  O_TRUNC
++#define _O_APPEND O_APPEND
++#define _S_IREAD  0400
++#define _S_IWRITE 0200
++#endif
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++long filelength(int fd);
++#ifdef __cplusplus
++}
++#endif
++
++#endif /* !_WIN32 */
++
++#endif /* RIVA_COMPAT_IO_H */
+diff --git a/src/inc/watcom_compat.h b/src/inc/watcom_compat.h
+index 81e2f44..54f84cc 100755
+--- a/src/inc/watcom_compat.h
++++ b/src/inc/watcom_compat.h
+@@ -1,6 +1,13 @@
+ #ifndef WATCOM_COMPAT_H
+ #define WATCOM_COMPAT_H
+ 
++#ifndef _WIN32
++#ifdef _FORTIFY_SOURCE
++#undef _FORTIFY_SOURCE
++#endif
++#define _FORTIFY_SOURCE 0
++#endif
++
+ #include <stdint.h>
+ #include <stddef.h>
+ #include <string.h>
+@@ -61,6 +68,21 @@
+ #endif
+ #define __stdcall
+ 
++#ifndef _WIN32
++#ifndef __cdecl
++#define __cdecl
++#endif
++#ifndef _cdecl
++#define _cdecl
++#endif
++#ifndef __fastcall
++#define __fastcall
++#endif
++#ifndef _fastcall
++#define _fastcall
++#endif
++#endif
++
+ #ifndef FP_SEG
+ #define FP_SEG(p) ((unsigned short)(((uintptr_t)(p) >> 16) & 0xFFFF))
+ #endif
+@@ -81,6 +103,25 @@ unsigned short port_bios_keybrd(unsigned cmd);
+ void port_sound(unsigned freq);
+ void port_nosound(void);
+ void dsa_platform_run_pending_3d_actions(void);
++#ifndef _WIN32
++char *itoa(int val, char *buf, int radix);
++int stricmp(const char *a, const char *b);
++int strnicmp(const char *a, const char *b, size_t n);
++#ifndef _lrotl
++static inline unsigned long _lrotl(unsigned long val, int shift) {
++    unsigned int s = (unsigned int)shift & 31u;
++    uint32_t v = (uint32_t)val;
++    return (unsigned long)((v << s) | (v >> ((32u - s) & 31u)));
++}
++#endif
++#ifndef _lrotr
++static inline unsigned long _lrotr(unsigned long val, int shift) {
++    unsigned int s = (unsigned int)shift & 31u;
++    uint32_t v = (uint32_t)val;
++    return (unsigned long)((v >> s) | (v << ((32u - s) & 31u)));
++}
++#endif
++#endif
+ #ifdef __cplusplus
+ }
+ #endif

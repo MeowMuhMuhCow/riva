@@ -51,3 +51,7 @@ Nativ/build/
 Nativ/src/
 Nativ/Linux/build/
 Nativ/Linux/src/
+
+# Browserfassung: Bauergebnis
+Browser/dist/
+Browser/pages/
