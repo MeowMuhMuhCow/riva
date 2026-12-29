@@ -1178,19 +1178,33 @@ const char *dsa_platform_resolve_path(const char *dos_path, char *out_buf, size_
 
     /* 1. --kein-intro / --skip-intro (RIVA_SKIP_INTRO=1):
      *    In zmain_P1.CPP (f_1439e0) wird das Intro genau dann uebersprungen, wenn
-     *    "..\\GAMES\\LASTGAME" und "..\\GAMES\\START.GAM" beide existieren und
-     *    unterschiedliche Dateigroessen haben. */
+     *    "C:\\RIVA\\DATA\\..\\GAMES\\LASTGAME" und "C:\\RIVA\\DATA\\..\\GAMES\\START.GAM"
+     *    beide existieren und unterschiedliche Dateigroessen haben.
+     *    WICHTIG: Nur fuer den Intro-Check unter C:\RIVA\DATA\..\ umbiegen, damit
+     *    f_059e40("..\\GAMES\\LASTGAME") beim Speichern/Laden nicht gestoert wird! */
     {
         const char *skip_intro = getenv("RIVA_SKIP_INTRO");
         if (skip_intro && skip_intro[0] == '1') {
-            static int s_lastgame_skip_checks = 0;
-            if (_stricmp(rel, "GAMES\\LASTGAME") == 0 && s_lastgame_skip_checks < 2) {
-                s_lastgame_skip_checks++;
-                snprintf(raw_out, sizeof(raw_out), "%s\\DATA\\RIVA.ALF", g_game_dir);
-                return dsa_platform_resolve_existing_ci(raw_out, out_buf, out_size);
+            if (_stricmp(rel, "GAMES\\LASTGAME") == 0 &&
+                dos_path && (_strnicmp(dos_path, "C:\\RIVA\\DATA\\..\\", 16) == 0 ||
+                             _strnicmp(dos_path, "C:/RIVA/DATA/../", 16) == 0)) {
+                const char *base = (g_save_dir_redirected && g_save_dir[0]) ? g_save_dir : g_game_dir;
+                snprintf(raw_out, sizeof(raw_out), "%s\\GAMES\\LASTGAME", base);
+                dsa_platform_resolve_existing_ci(raw_out, out_buf, out_size);
+                if (_access(out_buf, 0) != 0) {
+                    snprintf(raw_out, sizeof(raw_out), "%s\\GAMES\\LASTGAME", g_game_dir);
+                    dsa_platform_resolve_existing_ci(raw_out, out_buf, out_size);
+                }
+                if (_access(out_buf, 0) != 0) {
+                    snprintf(raw_out, sizeof(raw_out), "%s\\GAMES\\START.GAM", g_game_dir);
+                    dsa_platform_resolve_existing_ci(raw_out, out_buf, out_size);
+                }
+                return out_buf;
             }
-            if (_stricmp(rel, "GAMES\\START.GAM") == 0) {
-                snprintf(raw_out, sizeof(raw_out), "%s\\GAMES\\START.GAM", g_game_dir);
+            if (_stricmp(rel, "GAMES\\START.GAM") == 0 &&
+                dos_path && (_strnicmp(dos_path, "C:\\RIVA\\DATA\\..\\", 16) == 0 ||
+                             _strnicmp(dos_path, "C:/RIVA/DATA/../", 16) == 0)) {
+                snprintf(raw_out, sizeof(raw_out), "%s\\RIVA.EXE", g_game_dir);
                 dsa_platform_resolve_existing_ci(raw_out, out_buf, out_size);
                 if (_access(out_buf, 0) != 0) {
                     snprintf(raw_out, sizeof(raw_out), "%s\\DATA\\RIVA.ALF", g_game_dir);
