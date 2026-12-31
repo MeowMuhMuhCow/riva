@@ -70,6 +70,55 @@ def stelle_quellen_zusammen() -> None:
     shutil.copytree(NATIV_DIR / "src", neu / "src")
     umgebung = {**os.environ, "GIT_CEILING_DIRECTORIES": str(neu.parent)}
     subprocess.run(["git", "apply", "--whitespace=nowarn", str(WEB_DIR / "browser.patch")], cwd=neu, check=True, env=umgebung)
+    # Timer/Events in den aktiven Sound-Warteschleifen von misc_b_P1.CPP (f_0ce650 / f_0ce710) pumpen,
+    # damit d_1bf374 im Browser-/Headless-Betrieb weiterlaeuft und nicht endlos blockiert.
+    misc_b_p = neu / "src" / "cpp" / "misc_b_P1.CPP"
+    if misc_b_p.exists():
+        mb_txt = misc_b_p.read_text(encoding="latin1")
+        if "riva_pump_timers_and_events" not in mb_txt:
+            mb_txt = mb_txt.replace(
+                "int f_146dfa(int p1, int p2);",
+                'int f_146dfa(int p1, int p2);\nextern "C" void riva_pump_timers_and_events(void);',
+                1,
+            )
+            mb_txt = mb_txt.replace(
+                "        while (f_147808((int)&d_1c2edc) == 1) {\n            f_146dfa((int)&d_1c2edc, 1);",
+                "        while (f_147808((int)&d_1c2edc) == 1) {\n            riva_pump_timers_and_events();\n            f_146dfa((int)&d_1c2edc, 1);",
+                1,
+            )
+            mb_txt = mb_txt.replace(
+                "    while (f_14778f((int)&d_1c2edc, p1) == 1) {\n        f_146dfa((int)&d_1c2edc, 1);",
+                "    while (f_14778f((int)&d_1c2edc, p1) == 1) {\n        riva_pump_timers_and_events();\n        f_146dfa((int)&d_1c2edc, 1);",
+                1,
+            )
+            misc_b_p.write_text(mb_txt, encoding="latin1")
+    # f_020760 liefert einen 16-Bit-Slot-Index (-1 oder 0..N-1) ueber eine Watcom-Teilregister-Union;
+    # Aufrufer mit `short f_020760(...)` erwarten unter der Wasm-C-ABI eine Vorzeichenerweiterung in i32.
+    gz020420_p = neu / "src" / "cpp" / "gz_020420_t1_P1.CPP"
+    if gz020420_p.exists():
+        g2_txt = gz020420_p.read_text(encoding="latin1")
+        if "return (short)result;" not in g2_txt:
+            g2_txt = g2_txt.replace(
+                "    return result;\n}\n//@ f_0208d0",
+                "    return (short)result;\n}\n//@ f_0208d0",
+                1,
+            )
+            gz020420_p.write_text(g2_txt, encoding="latin1")
+    # f_0adc50 (Possessivpronomen-Vtable-Eintrag) wird in gz_125940_t1 ueber VBs(int,int,int,B16,B8) aufgerufen;
+    # unter der Wasm32-ABI werden kleine Structs per byval-Zeiger uebergeben, waehrend f_0adc50 (int p4, unsigned char p5)
+    # erwartete und dadurch Stack-Adressbits als Genus/Kasus las ("sein Lunge" statt "seine Lunge").
+    lang_fin_p = neu / "src" / "cpp" / "lang_fin_P1.CPP"
+    if lang_fin_p.exists():
+        lf_txt = lang_fin_p.read_text(encoding="latin1")
+        old_sig = "char *f_0adc50(int p1, short p2, short p3, int p4, unsigned char p5)\n{"
+        new_sig = (
+            "char *f_0adc50(int p1, short p2, short p3, BF3WFin p4_s, BF4Fin p5_s)\n"
+            "{\n"
+            "    int p4 = *(unsigned short *)&p4_s;\n"
+            "    unsigned char p5 = *(unsigned char *)&p5_s;"
+        )
+        if old_sig in lf_txt:
+            lang_fin_p.write_text(lf_txt.replace(old_sig, new_sig, 1), encoding="latin1")
     shutil.copytree(WEB_DIR / "platform", neu / "platform")
     shutil.copytree(NATIV_DIR / "third_party" / "stb_vorbis", neu / "third_party" / "stb_vorbis")
     shutil.copytree(NATIV_DIR / "generated", neu / "build" / "generated")
@@ -169,38 +218,42 @@ def normalize_symbol(name: str, unit: str, unit_aliases: dict[str, dict[str, str
 
 
 def parse_narrow_params() -> dict[str, dict[int, str]]:
-    """Ermittelt aus allen .CPP-Definitionen Parameter vom Typ short/ushort/char/uchar."""
+    """Ermittelt aus allen .CPP-Definitionen Parameter vom Typ short/ushort/char/uchar
+    (sowohl freie Funktionen als auch C++-Methoden Class::f_xxxxxx mit implizitem this-Parameter)."""
     narrow_map: dict[str, dict[int, str]] = {}
     def_re = re.compile(
         r"^[ \t]*(?:extern\s+\"C\"\s+)?(?:static\s+)?(?:inline\s+)?"
-        r"[\w\s\*]+?\b(f_[0-9a-fA-F]{6})\s*\(([^;{}]*)\)\s*\{",
+        r"[\w\s\*]+?(?:([A-Za-z_]\w*)::)?\b(f_[0-9a-fA-F]{6})\s*\(([^;{}]*)\)\s*\{",
         re.M,
     )
     for cpp_path in sorted((BASIS_DIR / "src" / "cpp").glob("*_P1.CPP")):
         txt = cpp_path.read_text(encoding="latin1", errors="ignore")
         for m in def_re.finditer(txt):
-            fn = m.group(1).lower()
-            params_str = m.group(2).strip()
+            cls_name = m.group(1)
+            fn = m.group(2).lower()
+            params_str = m.group(3).strip()
             if not params_str or params_str == "void":
                 continue
             parts = [p.strip() for p in params_str.split(",")]
+            param_offset = 1 if cls_name else 0
             fn_narrow: dict[int, str] = {}
             for idx, p in enumerate(parts):
-                if p == "..." or "*" in p or "[" in p or "(" in p:
+                if p == "..." or "*" in p or "[" in p or "(" in p or "&" in p:
                     continue
                 tokens = re.findall(r"[A-Za-z_]\w*", p)
                 if not tokens:
                     continue
                 type_tokens = tokens[:-1] if len(tokens) > 1 else tokens
                 t_str = " ".join(type_tokens)
+                w_idx = idx + param_offset
                 if t_str in ("unsigned short", "ushort", "uint16_t", "WORD"):
-                    fn_narrow[idx] = "u16"
+                    fn_narrow[w_idx] = "u16"
                 elif t_str in ("short", "signed short", "int16_t"):
-                    fn_narrow[idx] = "s16"
-                elif t_str in ("unsigned char", "uchar", "uint8_t", "BYTE", "byte"):
-                    fn_narrow[idx] = "u8"
-                elif t_str in ("signed char", "char", "int8_t", "sbyte"):
-                    fn_narrow[idx] = "s8"
+                    fn_narrow[w_idx] = "s16"
+                elif t_str in ("unsigned char", "char", "uchar", "uint8_t", "BYTE", "byte"):
+                    fn_narrow[w_idx] = "u8"
+                elif t_str in ("signed char", "int8_t", "sbyte"):
+                    fn_narrow[w_idx] = "s8"
             if fn_narrow:
                 narrow_map[fn] = fn_narrow
     return narrow_map
@@ -568,7 +621,10 @@ def process_and_link_stage(
 
         # 3b. Sammle alle .functype-Deklarationen in dieser Datei und bestimme Symbol-Mapping
         defined_raw_in_file = {m.group(1) for m in func_def_re.finditer(txt)}
+        direct_called_raw = set(re.findall(r"^\s*(?:return_)?call\s+(\S+)", txt, re.M))
         sym_map: dict[str, str] = {}
+        call_map: dict[str, str] = {}
+        functype_override: dict[str, tuple[str, str, str]] = {}
         extra_functypes: list[str] = list(bitcast_targets.values())
 
         for m in re.finditer(r"^\s*\.functype\s+(\S+)\s+\(([^)]*)\)\s*->\s*\(([^)]*)\)", txt, re.M):
@@ -584,19 +640,29 @@ def process_and_link_stage(
                 sym_map[raw_sym] = ns
                 continue
 
-            # Externer Aufruf / Referenz: pruefe auf Variadic-Mismatch oder Signatur-Mismatch
+            # Nur direkte call-Instruktionen duerfen ueber Signatur-/Variadic-Bruecken laufen!
+            # Funktionszeiger-Referenzen (i32.const / .int32 fuer Sprungtabellen, Zauber, Gebaeude-Callbacks)
+            # muessen immer auf die echte Funktion ns zeigen (da -sEMULATE_FUNCTION_POINTER_CASTS=1 aktiv ist).
+            is_directly_called = raw_sym in direct_called_raw
+            if not is_directly_called:
+                sym_map[raw_sym] = ns
+                if ns in real_sigs:
+                    rp, rr = real_sigs[ns]
+                    functype_override[raw_sym] = (ns, rp, rr)
+                continue
+
+            # Externer direkter Aufruf: pruefe auf Variadic-Mismatch oder Signatur-Mismatch
             p_list = [p.strip() for p in c_params.split(",") if p.strip()]
             n_caller = len(p_list)
+            target_call = ns
             if ns in VARIADIC_FIXED_ARGS:
                 nf = VARIADIC_FIXED_ARGS[ns]
                 is_var_call = raw_sym.endswith("z") or raw_sym in ("f_0bf820", "f_14572e", "f_144fbf", "f_14d0e4", "f_14d27d", "f_15ead2", "f_197390", "f_1973ec", "f_197448")
                 if not is_var_call and n_caller == 0:
                     # Ungenutzte 0-Arg-Dummy-Deklaration (der eigentliche Aufruf lief ueber .L*_bitcast*)
-                    sym_map[raw_sym] = make_varbridge_name(ns, False, 0, c_ret)
+                    target_call = make_varbridge_name(ns, False, 0, c_ret)
                 elif not is_var_call or (n_caller - 1) != nf or (c_ret,) != (real_sigs[ns][1],):
-                    sym_map[raw_sym] = make_varbridge_name(ns, is_var_call, n_caller, c_ret)
-                else:
-                    sym_map[raw_sym] = ns
+                    target_call = make_varbridge_name(ns, is_var_call, n_caller, c_ret)
             elif ns in real_sigs:
                 def is_cpp_variadic_mangled(sym: str) -> bool:
                     if not (sym.startswith("_Z") and sym.endswith("z")):
@@ -634,15 +700,21 @@ def process_and_link_stage(
 
                 is_var_to_fixed = is_cpp_variadic_mangled(raw_sym)
                 if is_var_to_fixed or real_sigs[ns] != (c_params, c_ret):
-                    sym_map[raw_sym] = make_sigwrap_name(ns, c_params, c_ret, is_var_to_fixed=is_var_to_fixed)
-                else:
-                    sym_map[raw_sym] = ns
-            else:
-                sym_map[raw_sym] = ns
+                    target_call = make_sigwrap_name(ns, c_params, c_ret, is_var_to_fixed=is_var_to_fixed)
+
+            sym_map[raw_sym] = ns
+            if target_call != ns:
+                call_map[raw_sym] = target_call
 
         # 3c. Ersetze alle uebrigen Symbole (z. B. Datensymbole d_xxxxxx) ueber token_re
-        def map_token(m: re.Match) -> str:
+        addr_ref_ns: set[str] = set()
+
+        def map_token_addr(m: re.Match) -> str:
             tok = m.group(1)
+            if tok in call_map:
+                ns_t = sym_map[tok]
+                addr_ref_ns.add(ns_t)
+                return ns_t
             if tok in sym_map:
                 return sym_map[tok]
             if tok in dups:
@@ -650,6 +722,21 @@ def process_and_link_stage(
             if is_plat or tok.startswith("."):
                 return tok
             return normalize_symbol(tok, unit_name, unit_aliases, is_def=False)
+
+        def map_token_call(m: re.Match) -> str:
+            tok = m.group(1)
+            if tok in call_map:
+                return call_map[tok]
+            if tok in sym_map:
+                return sym_map[tok]
+            if tok in dups:
+                return dups[tok]
+            if is_plat or tok.startswith("."):
+                return tok
+            return normalize_symbol(tok, unit_name, unit_aliases, is_def=False)
+
+        call_line_re = re.compile(r"^\s*(?:return_)?call\s+")
+        ft_line_re = re.compile(r"^\s*\.functype\s+(\S+)\s+\(([^)]*)\)\s*->\s*\(([^)]*)\)")
 
         out_lines: list[str] = []
         seen_functypes: set[str] = set()
@@ -662,9 +749,23 @@ def process_and_link_stage(
             s = line.strip()
             if s.startswith(".section") and ".text." in s:
                 # Sektionsname konsistent halten
-                out_lines.append(token_re.sub(map_token, line))
+                out_lines.append(token_re.sub(map_token_addr, line))
                 continue
-            new_line = token_re.sub(map_token, line)
+            m_ft = ft_line_re.match(line)
+            if m_ft:
+                raw_ft = m_ft.group(1)
+                if raw_ft in call_map:
+                    c_sym = call_map[raw_ft]
+                    new_line = f"\t.functype\t{c_sym} ({m_ft.group(2).strip()}) -> ({m_ft.group(3).strip()})"
+                elif raw_ft in functype_override:
+                    o_sym, o_p, o_r = functype_override[raw_ft]
+                    new_line = f"\t.functype\t{o_sym} ({o_p}) -> ({o_r})"
+                else:
+                    new_line = token_re.sub(map_token_addr, line)
+            elif call_line_re.match(line):
+                new_line = token_re.sub(map_token_call, line)
+            else:
+                new_line = token_re.sub(map_token_addr, line)
             ns_strip = new_line.strip()
             if ns_strip.startswith((".size", ".type")):
                 parts_st = re.split(r"[\s,]+", ns_strip)
@@ -686,6 +787,11 @@ def process_and_link_stage(
         # Falls eine Funktion aus real_sigs als Funktionszeiger (z. B. i32.const f_xxxxxx) ohne .functype
         # referenziert wird, .functype am Dateianfang ergaenzen, damit clang R_WASM_TABLE_INDEX_I32 erzeugt.
         missing_ft_lines: list[str] = []
+        for fn_sym in sorted(addr_ref_ns):
+            if fn_sym not in seen_functypes and fn_sym in real_sigs:
+                rp, rr = real_sigs[fn_sym]
+                missing_ft_lines.append(f"\t.functype\t{fn_sym} ({rp}) -> ({rr})")
+                seen_functypes.add(fn_sym)
         for m_fn in re.finditer(r"\b(f_[0-9a-f]{6})\b", norm_txt):
             fn_sym = m_fn.group(1)
             if fn_sym not in seen_functypes and fn_sym in real_sigs:
