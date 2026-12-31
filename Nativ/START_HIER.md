@@ -1,6 +1,8 @@
 # Schatten über Riva — nativ unter Windows starten
 
-Stand: 25.12.2026 (Version 1.0).
+Korrigiert wurden die Konstruktoren für Punkte und Rechtecke, die 3D-Darstellung und die Watcom-Zufallsfunktion.
+
+Stand: 31.12.2026 (Version 1.1).
 
 ## Spiel starten
 

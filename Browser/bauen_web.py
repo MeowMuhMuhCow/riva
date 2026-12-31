@@ -250,7 +250,10 @@ def parse_narrow_params() -> dict[str, dict[int, str]]:
                     fn_narrow[w_idx] = "u16"
                 elif t_str in ("short", "signed short", "int16_t"):
                     fn_narrow[w_idx] = "s16"
-                elif t_str in ("unsigned char", "char", "uchar", "uint8_t", "BYTE", "byte"):
+                elif t_str == "char":
+                    # Watcom verwendet standardmaessig unsigned char, -j kehrt das Vorzeichen um.
+                    fn_narrow[w_idx] = "s8" if re.search(r"^// OPT .* -j(?:\s|$)", txt, re.M) else "u8"
+                elif t_str in ("unsigned char", "uchar", "uint8_t", "BYTE", "byte"):
                     fn_narrow[w_idx] = "u8"
                 elif t_str in ("signed char", "int8_t", "sbyte"):
                     fn_narrow[w_idx] = "s8"

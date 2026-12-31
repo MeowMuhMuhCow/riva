@@ -8839,6 +8839,9 @@ void f_1728f0(void)
     *DAT_001d11b0 = iVar2 + local_2c;
   }
   DAT_001d11b0[1] = local_3c;
+  #undef local_3c
+  #undef local_38
+  #undef local_34
   return;
 }
 
@@ -9110,6 +9113,9 @@ void f_172bdc(int p1)
   #undef local_a0
   #undef local_9c
   #undef local_98
+  #undef local_3c
+  #undef local_38
+  #undef local_34
   return;
 }
 

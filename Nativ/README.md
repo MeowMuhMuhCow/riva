@@ -1,6 +1,8 @@
 # Schatten über Riva — Native 32-bit Windows Port
 
-Version 1.0 (19 Nov 2026). Detailed German documentation is in `START_HIER.md`.
+Native 1.1 · Corrected point and rectangle constructors, 3D rendering and Watcom random numbers.
+
+Version 1.1 (31 Dec 2026). Detailed German documentation is in `START_HIER.md`.
 
 This package runs the native 32-bit Windows port of *Das Schwarze Auge 3: Schatten über Riva* (*Realms of Arkania 3: Shadows over Riva*, V1.12) without DOSBox. It contains **no commercial game assets and no embedded original binary data**: at startup, the executable locates your own installation (`SPIELPFAD.txt` or a standard GOG *Realms of Arkania 3* directory), verifies `RIVA.EXE` (`2,477,899` bytes, MD5 `fb8f5fc3ba5454c7344c17aaf362de35`), and loads the `DGROUP` data segment into memory at runtime.
 

@@ -8845,6 +8845,9 @@ void f_1728f0(void)
     *DAT_001d11b0 = iVar2 + local_2c;
   }
   DAT_001d11b0[1] = local_3c;
+  #undef local_3c
+  #undef local_38
+  #undef local_34
   return;
   /* K116: Makros nach der Funktion aufheben. Ohne #undef machte "int local_34;" in f_173374 daraus
      "int (local_3c_arr[2]);" (Feld mit 2 Elementen, Zugriff auf Element 2 = undefiniertes Verhalten):
@@ -9122,6 +9125,9 @@ void f_172bdc(int p1)
   #undef local_a0
   #undef local_9c
   #undef local_98
+  #undef local_3c
+  #undef local_38
+  #undef local_34
   #undef local_3c
   #undef local_38
   #undef local_34

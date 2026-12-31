@@ -2952,8 +2952,9 @@ extern "C" int   strnicmp(const char *a, const char *b, size_t n) { return _strn
 extern "C" int   f_148420(const char *s)                 { return s ? atoi(s) : 0; }
 extern "C" long  f_148429(const char *s)                 { return s ? atol(s) : 0; }
 /* f_148450 ist NICHT rand(), sondern die vertikale Linienfunktion in fz_148170_P1.CPP (zeichnet LE/AE-Balken)! */
-extern "C" int   f_165de2(void)                          { return rand() & 0x7FFF; }
-extern "C" void  f_148469(unsigned int seed)             { srand(seed); }
+static uint32_t g_riva_crt_rand_seed = 1u;
+extern "C" int   f_165de2(void)                          { g_riva_crt_rand_seed = g_riva_crt_rand_seed * 1103515245u + 12345u; return (int)((g_riva_crt_rand_seed >> 16) & 0x7FFFu); }
+extern "C" void  f_148469(unsigned int seed)             { g_riva_crt_rand_seed = seed; }
 
 extern "C" void *f_15eb9d(size_t sz)                     { return malloc(sz ? sz : 4); }
 extern "C" void *f_15eaf3(size_t sz)                     { return malloc(sz ? sz : 4); }
